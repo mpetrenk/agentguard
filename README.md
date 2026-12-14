@@ -19,6 +19,11 @@
   <a href="examples/">Examples</a>
 </p>
 
+<p align="center">
+  <a href="demo/agentguard-demo.mp4"><img src="demo/agentguard-demo.gif" alt="agentguard CLI demo: a room-booking policy compiled to Cedar and SMT rules; the agent's tool calls are allowed or denied with reasons" width="900"></a>
+  <br><sub>Real CLI runs on <a href="examples/rooms">examples/rooms</a>. Click for the MP4; re-render with <code>vhs demo/agentguard.tape</code>.</sub>
+</p>
+
 ---
 
 An AI agent that can issue refunds, prescribe, book or query data needs rules it cannot talk its way around.
