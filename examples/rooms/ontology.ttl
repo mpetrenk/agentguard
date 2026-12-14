@@ -1,0 +1,14 @@
+@prefix r:    <https://rooms.example/ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+
+r:Room       a owl:Class .
+r:Boardroom  a owl:Class ; rdfs:subClassOf r:Room ; rdfs:comment "the boardroom" .
+r:Employee   a owl:Class .
+r:Intern     a owl:Class ; rdfs:subClassOf r:Employee ; rdfs:comment "an intern" .
+r:Manager    a owl:Class ; rdfs:subClassOf r:Employee ; rdfs:comment "a manager" .
+
+r:room1 a r:Room .
+r:board a r:Boardroom .
+r:ian   a r:Intern .
+r:mia   a r:Manager .

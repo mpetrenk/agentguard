@@ -1,0 +1,7 @@
+{
+  "name": "rooms",
+  "reasoning": {
+    "outputs": [{"name": "maxBookingHours", "type": "int",
+                 "description": "the longest booking in hours this employee may make"}]
+  }
+}

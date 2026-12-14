@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use agentguard in research, please cite it as below."
+title: "agentguard: formal guardrails for AI agents from ontologies and policy documents"
+type: software
+authors:
+  - name: "Max Petrenko"
+version: 0.1.1
+date-released: 2026-12-13
+license: Apache-2.0
+repository-code: "https://github.com/mpetrenk/agentguard"
+keywords:
+  - AI agents
+  - guardrails
+  - ontology
+  - RDF
+  - OWL
+  - Cedar
+  - SMT
+  - Lean

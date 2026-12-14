@@ -1,0 +1,15 @@
+<https://rooms.example/ns#Boardroom> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://rooms.example/ns#Boardroom> <http://www.w3.org/2000/01/rdf-schema#comment> "the boardroom" .
+<https://rooms.example/ns#Boardroom> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://rooms.example/ns#Room> .
+<https://rooms.example/ns#Employee> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://rooms.example/ns#Intern> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://rooms.example/ns#Intern> <http://www.w3.org/2000/01/rdf-schema#comment> "an intern" .
+<https://rooms.example/ns#Intern> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://rooms.example/ns#Employee> .
+<https://rooms.example/ns#Manager> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://rooms.example/ns#Manager> <http://www.w3.org/2000/01/rdf-schema#comment> "a manager" .
+<https://rooms.example/ns#Manager> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://rooms.example/ns#Employee> .
+<https://rooms.example/ns#Room> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://rooms.example/ns#board> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://rooms.example/ns#Boardroom> .
+<https://rooms.example/ns#ian> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://rooms.example/ns#Intern> .
+<https://rooms.example/ns#mia> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://rooms.example/ns#Manager> .
+<https://rooms.example/ns#room1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://rooms.example/ns#Room> .

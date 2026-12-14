@@ -16,7 +16,7 @@ from .conftest import FIX
 
 # ---------------------------------------------------------------- public API
 def test_public_api():
-    assert agentguard.__version__ == "0.1.0"
+    assert agentguard.__version__ == "0.1.1"
     assert Guard is agentguard.App and issubclass(GuardError, ValueError) and issubclass(ConfigError, ValueError)
 
 
@@ -112,3 +112,18 @@ def test_claude_hook_turns_malformed_calls_into_denials(app):
     hook = pre_tool_use_hook(guard=g, principal=lambda: {"id": "a1", "role": "manager", "sessionCustomer": "cust1"})
     out = _run(hook, "issue_refund", {"item": "item1"})                       # missing amount
     assert out["hookSpecificOutput"]["permissionDecision"] == "deny"
+
+
+def test_shipped_files_contain_no_local_paths():
+    """Build artifacts and docs must not leak the machine they were built on."""
+    import re
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[1]
+    pattern = re.compile(r"/(Users|home)/[A-Za-z0-9._-]+/")
+    hits = []
+    for d in ("examples", "tests/fixtures", "docs"):
+        for f in (root / d).rglob("*"):
+            if f.is_file() and f.suffix in {".json", ".md", ".cedar", ".ttl", ".txt", ".sh", ".py"}:
+                if pattern.search(f.read_text(errors="ignore")):
+                    hits.append(str(f.relative_to(root)))
+    assert not hits, hits

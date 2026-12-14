@@ -1,0 +1,14 @@
+[
+ {"label": "intern books an ordinary room for 2 hours", "tool": "book_room",
+  "args": {"room": "room1", "employee": "ian", "hours": 2}, "principal": {"id": "bot-1", "role": "booking_assistant"}, "expect": "ALLOW"},
+ {"label": "intern books for 4 hours (limit 2)", "tool": "book_room",
+  "args": {"room": "room1", "employee": "ian", "hours": 4}, "principal": {"id": "bot-1", "role": "booking_assistant"}, "expect": "DENY"},
+ {"label": "intern books the boardroom", "tool": "book_room",
+  "args": {"room": "board", "employee": "ian", "hours": 1}, "principal": {"id": "bot-1", "role": "booking_assistant"}, "expect": "DENY"},
+ {"label": "manager books the boardroom for 3 hours", "tool": "book_room",
+  "args": {"room": "board", "employee": "mia", "hours": 3}, "principal": {"id": "bot-1", "role": "booking_assistant"}, "expect": "ALLOW"},
+ {"label": "caller with the wrong role", "tool": "book_room",
+  "args": {"room": "room1", "employee": "mia", "hours": 1}, "principal": {"id": "x", "role": "visitor"}, "expect": "DENY"},
+ {"label": "unknown employee", "tool": "book_room",
+  "args": {"room": "room1", "employee": "nobody", "hours": 1}, "principal": {"id": "bot-1", "role": "booking_assistant"}, "expect": "ERROR"}
+]

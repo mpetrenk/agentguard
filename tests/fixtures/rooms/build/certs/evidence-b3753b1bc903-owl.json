@@ -1,0 +1,162 @@
+[
+ {
+  "entity": "https://rooms.example/ns#board",
+  "cls": "Employee",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "https://rooms.example/ns#board",
+  "cls": "Manager",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "https://rooms.example/ns#board",
+  "cls": "Intern",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "https://rooms.example/ns#board",
+  "cls": "Boardroom",
+  "status": "ENTAILED",
+  "detail": "Verdict: ENTAILED. The certificate was accepted by the verified checker (compiled).",
+  "cert": "cert-1fdf87e1753f3333.json",
+  "cert_sha256": "8dd858293d3be5627ba9228bdd314839ed5745e0bfb068d515273cecdc36fb91"
+ },
+ {
+  "entity": "https://rooms.example/ns#board",
+  "cls": "Room",
+  "status": "ENTAILED",
+  "detail": "Verdict: ENTAILED. The certificate was accepted by the verified checker (compiled).",
+  "cert": "cert-9218a3a64874597f.json",
+  "cert_sha256": "e5e502bfdd4ac8d424bc4f2c643b66178d10149be3a706fa804c7bb225f432fc"
+ },
+ {
+  "entity": "https://rooms.example/ns#ian",
+  "cls": "Employee",
+  "status": "ENTAILED",
+  "detail": "Verdict: ENTAILED. The certificate was accepted by the verified checker (compiled).",
+  "cert": "cert-65e4d6fd0c79fb84.json",
+  "cert_sha256": "d089ad02f8453019d536b28f1a26d0d77a4f552cde0194747e61eaf34c072965"
+ },
+ {
+  "entity": "https://rooms.example/ns#ian",
+  "cls": "Boardroom",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "https://rooms.example/ns#ian",
+  "cls": "Intern",
+  "status": "ENTAILED",
+  "detail": "Verdict: ENTAILED. The certificate was accepted by the verified checker (compiled).",
+  "cert": "cert-6be7522429354136.json",
+  "cert_sha256": "87e3016773a12f110b5c7baba8779e41d050aa9852a5c939fec3a807bec42472"
+ },
+ {
+  "entity": "https://rooms.example/ns#ian",
+  "cls": "Manager",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "https://rooms.example/ns#ian",
+  "cls": "Room",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "https://rooms.example/ns#mia",
+  "cls": "Intern",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "https://rooms.example/ns#mia",
+  "cls": "Employee",
+  "status": "ENTAILED",
+  "detail": "Verdict: ENTAILED. The certificate was accepted by the verified checker (compiled).",
+  "cert": "cert-11827ae9cbbd7604.json",
+  "cert_sha256": "2f456056a3b7fccff91ed31fc3d0b8cec24304c677c47a85361ddbf7f551a664"
+ },
+ {
+  "entity": "https://rooms.example/ns#mia",
+  "cls": "Manager",
+  "status": "ENTAILED",
+  "detail": "Verdict: ENTAILED. The certificate was accepted by the verified checker (compiled).",
+  "cert": "cert-6b9761d7eeb4d7fb.json",
+  "cert_sha256": "ef22a71b339abf0f03a8650046f3f7e178a8fde34194c17694c3376342c30e7a"
+ },
+ {
+  "entity": "https://rooms.example/ns#mia",
+  "cls": "Boardroom",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "https://rooms.example/ns#mia",
+  "cls": "Room",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "https://rooms.example/ns#room1",
+  "cls": "Boardroom",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "https://rooms.example/ns#room1",
+  "cls": "Intern",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "https://rooms.example/ns#room1",
+  "cls": "Manager",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "https://rooms.example/ns#room1",
+  "cls": "Employee",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "https://rooms.example/ns#room1",
+  "cls": "Room",
+  "status": "ENTAILED",
+  "detail": "Verdict: ENTAILED. The certificate was accepted by the verified checker (compiled).",
+  "cert": "cert-93238d5f58cb7faf.json",
+  "cert_sha256": "72906e4d492c98f488fd188f0a55b71e3cec06e3052259c9cb20b88e53f19806"
+ }
+]

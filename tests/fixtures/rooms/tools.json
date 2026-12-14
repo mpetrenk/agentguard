@@ -1,0 +1,13 @@
+{
+  "principal": {"type": "Agent", "attributes": {"role": "String"},
+                "notes": "role is 'booking_assistant' for the booking agent."},
+  "resource_types": {"Room": {"attributes": []}},
+  "tools": {
+    "book_room": {
+      "description": "Book a room for an employee for a number of hours.",
+      "resource_type": "Room", "resource_arg": "room",
+      "args": {"room": "entity", "employee": "entity", "hours": "int"},
+      "entitlements": [{"claim": "(<= {hours} maxBookingHours)", "subject_arg": "employee", "require": "VALID"}]
+    }
+  }
+}

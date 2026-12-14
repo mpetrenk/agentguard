@@ -1,0 +1,81 @@
+{
+  "": {
+    "entityTypes": {
+      "Agent": {
+        "shape": {
+          "type": "Record",
+          "attributes": {
+            "role": {
+              "type": "String",
+              "required": true
+            }
+          }
+        }
+      },
+      "Class": {},
+      "Room": {
+        "memberOfTypes": [
+          "Class"
+        ],
+        "shape": {
+          "type": "Record",
+          "attributes": {
+            "provenClasses": {
+              "type": "Set",
+              "element": {
+                "type": "String"
+              },
+              "required": true
+            },
+            "provenAbsentClasses": {
+              "type": "Set",
+              "element": {
+                "type": "String"
+              },
+              "required": true
+            }
+          }
+        }
+      }
+    },
+    "actions": {
+      "book_room": {
+        "appliesTo": {
+          "principalTypes": [
+            "Agent"
+          ],
+          "resourceTypes": [
+            "Room"
+          ],
+          "context": {
+            "type": "Record",
+            "attributes": {
+              "hours": {
+                "type": "Long",
+                "required": true
+              },
+              "employee": {
+                "type": "String",
+                "required": true
+              },
+              "employeeClasses": {
+                "type": "Set",
+                "element": {
+                  "type": "String"
+                },
+                "required": true
+              },
+              "employeeAbsentClasses": {
+                "type": "Set",
+                "element": {
+                  "type": "String"
+                },
+                "required": true
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

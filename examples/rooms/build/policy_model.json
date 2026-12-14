@@ -1,0 +1,76 @@
+{
+  "variables": [
+    {
+      "name": "is_Boardroom",
+      "type": "bool",
+      "description": "True if the subject belongs to class Boardroom (the boardroom)"
+    },
+    {
+      "name": "is_Employee",
+      "type": "bool",
+      "description": "True if the subject belongs to class Employee"
+    },
+    {
+      "name": "is_Intern",
+      "type": "bool",
+      "description": "True if the subject belongs to class Intern (an intern)"
+    },
+    {
+      "name": "is_Manager",
+      "type": "bool",
+      "description": "True if the subject belongs to class Manager (a manager)"
+    },
+    {
+      "name": "is_Room",
+      "type": "bool",
+      "description": "True if the subject belongs to class Room"
+    },
+    {
+      "name": "maxBookingHours",
+      "type": "int",
+      "description": "the longest booking in hours this employee may make"
+    }
+  ],
+  "rules": [
+    {
+      "id": "R1",
+      "smt": "(=> is_Intern (= maxBookingHours 2))",
+      "sources": [
+        "The maximum booking length is 2 hours for an intern and 8 hours for a manager."
+      ]
+    },
+    {
+      "id": "R2",
+      "smt": "(=> is_Manager (= maxBookingHours 8))",
+      "sources": [
+        "The maximum booking length is 2 hours for an intern and 8 hours for a manager."
+      ]
+    },
+    {
+      "id": "O1",
+      "smt": "(=> is_Boardroom is_Room)",
+      "sources": [
+        "ontology: Boardroom is a subclass of Room"
+      ]
+    },
+    {
+      "id": "O2",
+      "smt": "(=> is_Intern is_Employee)",
+      "sources": [
+        "ontology: Intern is a subclass of Employee"
+      ]
+    },
+    {
+      "id": "O3",
+      "smt": "(=> is_Manager is_Employee)",
+      "sources": [
+        "ontology: Manager is a subclass of Employee"
+      ]
+    }
+  ],
+  "statements": [
+    "The maximum booking length is 2 hours for an intern and 8 hours for a manager.",
+    "Booking assistants may book rooms for employees.",
+    "Only managers may book the boardroom."
+  ]
+}

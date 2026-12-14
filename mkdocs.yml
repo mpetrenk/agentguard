@@ -1,0 +1,30 @@
+site_name: agentguard
+site_description: Formal guardrails for AI agents, compiled from your ontology and policy documents.
+repo_url: https://github.com/mpetrenk/agentguard
+edit_uri: edit/main/docs/
+theme:
+  name: material
+  features: [navigation.sections, content.code.copy]
+markdown_extensions:
+  - admonition
+  - tables
+  - toc: {permalink: true}
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+nav:
+  - Home: index.md
+  - Getting started: getting-started.md
+  - How it works: concepts.md
+  - Writing policies: writing-policies.md
+  - Reference:
+      - Project files and settings: reference/project.md
+      - tools.json: reference/tools.md
+      - CLI: reference/cli.md
+      - Python API: reference/python.md
+      - HTTP API: reference/http.md
+  - Integrations:
+      - Claude agents: integrations/claude.md
+  - FAQ and limitations: faq.md

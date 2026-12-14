@@ -1,0 +1,133 @@
+{
+  "project": "rooms",
+  "ontology": {
+    "classes": 5,
+    "data_properties": 0,
+    "object_properties": 0,
+    "individuals": 4,
+    "triples": 15,
+    "digest": "b3753b1bc903",
+    "unsupported_constructs": [],
+    "ambiguous_entity_names": []
+  },
+  "statements": 3,
+  "coverage": 1.0,
+  "uncovered_statements": [],
+  "facts": {
+    "profile": "owl",
+    "closed_world": true,
+    "sensitive_classes": [],
+    "binary_available": true,
+    "binary_source": "$LEANRDF_BIN",
+    "unsupported_constructs": [],
+    "classes_exposed": 5,
+    "queries_per_entity": 5
+  },
+  "reasoning": {
+    "rules_from_policy": 2,
+    "ontology_axioms": 3,
+    "variables": 6,
+    "issues": [],
+    "stability": {
+      "runs": 2,
+      "equivalent": true
+    }
+  },
+  "actions": {
+    "policies": 2,
+    "issues": [],
+    "policy_list": [
+      {
+        "text": "permit (principal is Agent, action == Action::\"book_room\", resource is Room) when { principal.role == \"booking_assistant\" && context.employeeClasses.contains(\"Employee\") && resource.provenAbsentClasses.contains(\"Boardroom\") };",
+        "source_ids": [
+          "S2",
+          "S3"
+        ],
+        "sources": [
+          "Booking assistants may book rooms for employees.",
+          "Only managers may book the boardroom."
+        ]
+      },
+      {
+        "text": "permit (principal is Agent, action == Action::\"book_room\", resource is Room) when { principal.role == \"booking_assistant\" && context.employeeClasses.contains(\"Employee\") && context.employeeClasses.contains(\"Manager\") && resource in Class::\"Boardroom\" };",
+        "source_ids": [
+          "S2",
+          "S3"
+        ],
+        "sources": [
+          "Booking assistants may book rooms for employees.",
+          "Only managers may book the boardroom."
+        ]
+      }
+    ]
+  },
+  "smt_rules": [
+    {
+      "id": "R1",
+      "smt": "(=> is_Intern (= maxBookingHours 2))",
+      "sources": [
+        "The maximum booking length is 2 hours for an intern and 8 hours for a manager."
+      ]
+    },
+    {
+      "id": "R2",
+      "smt": "(=> is_Manager (= maxBookingHours 8))",
+      "sources": [
+        "The maximum booking length is 2 hours for an intern and 8 hours for a manager."
+      ]
+    },
+    {
+      "id": "O1",
+      "smt": "(=> is_Boardroom is_Room)",
+      "sources": [
+        "ontology: Boardroom is a subclass of Room"
+      ]
+    },
+    {
+      "id": "O2",
+      "smt": "(=> is_Intern is_Employee)",
+      "sources": [
+        "ontology: Intern is a subclass of Employee"
+      ]
+    },
+    {
+      "id": "O3",
+      "smt": "(=> is_Manager is_Employee)",
+      "sources": [
+        "ontology: Manager is a subclass of Employee"
+      ]
+    }
+  ],
+  "data_check": [
+    {
+      "entity": "board",
+      "status": "OK",
+      "outputs": {
+        "maxBookingHours": "not determined"
+      }
+    },
+    {
+      "entity": "ian",
+      "status": "OK",
+      "outputs": {
+        "maxBookingHours": "2"
+      }
+    },
+    {
+      "entity": "mia",
+      "status": "OK",
+      "outputs": {
+        "maxBookingHours": "8"
+      }
+    },
+    {
+      "entity": "room1",
+      "status": "OK",
+      "outputs": {
+        "maxBookingHours": "not determined"
+      }
+    }
+  ],
+  "issues": [],
+  "ontology_sha256": "b3753b1bc903d5a0024943acd3a406a4693741b59200740cc7f1e3ea3dedc546"
+}

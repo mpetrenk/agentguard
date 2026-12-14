@@ -55,7 +55,7 @@ class App:
         if not statements:
             raise ConfigError(f"no policy statements found in {self.p.root / self.p.cfg['policies']}")
         issues: list[str] = []
-        facts_rep = self.facts.report()
+        facts_rep = {k: v for k, v in self.facts.report().items() if k != "binary"}  # no local paths in report.json
         if facts_rep["unsupported_constructs"]:
             msg = (f"ontology uses {facts_rep['unsupported_constructs']}, which the verified checker's OWL 2 RL/EL "
                    "rules may not cover; facts depending on them can be missed")

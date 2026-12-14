@@ -1,178 +1,213 @@
-# agentguard
+<h1 align="center">agentguard</h1>
 
-Guardrails for AI agents, built from **any** ontology and **any** policy documents. You describe your domain
-(an RDF ontology, plain-language policies, the agent's tools); agentguard compiles that into formal rules and
-checks every tool call and answer before it takes effect. The code contains no domain content.
+<p align="center">
+  <b>Formal guardrails for AI agents, compiled from your own ontology and policy documents.</b>
+</p>
 
-> **Status: research prototype (0.1).** Facts come from RDF files loaded in memory, so it suits graphs up to a
-> few thousand triples. Rules are drafted by an LLM and must be reviewed. Triple-store support is planned
-> (see [Roadmap](#roadmap)).
+<p align="center">
+  <a href="https://github.com/mpetrenk/agentguard/actions/workflows/ci.yml"><img src="https://github.com/mpetrenk/agentguard/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue.svg" alt="License: Apache-2.0"></a>
+  <img src="https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13-blue.svg" alt="Python 3.11 | 3.12 | 3.13">
+  <img src="https://img.shields.io/badge/status-alpha-orange.svg" alt="Status: alpha">
+</p>
 
-## Three modules
+<p align="center">
+  <a href="docs/getting-started.md">Getting started</a> ·
+  <a href="docs/concepts.md">How it works</a> ·
+  <a href="docs/reference/tools.md">Reference</a> ·
+  <a href="docs/integrations/claude.md">Claude agents</a> ·
+  <a href="examples/">Examples</a>
+</p>
 
-| Module | Guards | Engine |
-|---|---|---|
-| **Facts** (`modules/leanrdf`) | What is true about an entity: which ontology classes it belongs to | [LeanRDF](https://github.com/Volland/rdf-lean): proof search, then a verified Lean checker; certificates are saved |
-| **Reasoning** (`modules/arc`) | What values must be and what the agent *says*: entitlement and answer checks | LLM-drafted SMT rules checked by Z3 (an open-source emulation of Automated Reasoning checks) |
-| **Actions** (`modules/cedar`) | What the agent *does*: who may call which tool on which entity | [Cedar](https://www.cedarpolicy.com), default deny |
+---
 
-A tool call is allowed only if Cedar permits it **and** every entitlement the tool declares is proven, both using
-only facts the facts module certified. Anything not established fails closed.
+An AI agent that can issue refunds, prescribe, book or query data needs rules it cannot talk its way around.
+agentguard turns the documents you already have (an RDF ontology and plain-language policies) into **formal rules**,
+then checks every tool call and answer against them **before** it takes effect, with a reason for every decision.
 
-## Install
+```text
+agent wants:  book_room(room="room1", employee="ian", hours=4)
 
-Requires Python 3.11+.
-
-    pip install "agentguard[server] @ git+https://github.com/mpetrenk/agentguard"
-    agentguard setup leanrdf          # one-time: builds the LeanRDF checker (needs git and the Lean toolchain)
-
-`setup leanrdf` needs `elan` (the Lean toolchain manager): `brew install elan-init` on macOS, or the
-[elan installer](https://github.com/leanprover/elan) on Linux. The first build takes several minutes.
-Building rules and checking answers calls an LLM: set `OPENAI_API_KEY` (or any OpenAI-compatible endpoint via
-`ARC_BASE_URL`). Checking tool calls needs no LLM.
-
-Extras: `[server]` for the HTTP API, `[claude]` for the Claude Agent SDK hook, `[dev]` for tests.
-
-## Quick start (the bundled library example)
-
-    git clone https://github.com/mpetrenk/agentguard && cd agentguard
-    pip install -e ".[server,dev]"
-    agentguard setup leanrdf
-    agentguard --project examples/library warm                  # certify facts (no LLM)
-    python examples/run_cases.py examples/library               # 9 tool calls -> 9/9 as expected
-    agentguard --project examples/library action lend_book book=b1 member=s1 days=30 \
-        --principal '{"id":"a1","role":"librarian"}'
-    # DENY: (<= 30 maxLoanDays) contradicts the policy; the policy gives maxLoanDays = 14
-
-    examples/library/run_e2e.sh                                 # full flow incl. build, answers, HTTP (needs OPENAI_API_KEY)
-
-## Your own project
-
-    agentguard init my-project
-
-    my-project/
-      agentguard.json     settings (may be {})
-      ontology.ttl        any RDF syntax rdflib reads; several files allowed
-      policies/           policy documents, .txt or .md, one clear rule per sentence
-      tools.json          the agent's tools and how calls map to authorization requests
-      build/              generated: Cedar policies, SMT rules, certificates, report.json, audit.jsonl
-
-    agentguard --project my-project build      # LLM compiles the policies; then REVIEW build/report.json
-    agentguard --project my-project action TOOL k=v ... --principal '{"id": "...", ...}'
-    agentguard --project my-project serve      # HTTP API
-
-### tools.json
-
-```json
-{
-  "principal": {"type": "Agent", "attributes": {"role": "String"}, "notes": "role is 'librarian' or 'assistant'."},
-  "resource_types": {"Book": {"attributes": []}},
-  "tools": {
-    "lend_book": {
-      "description": "Lend a book to a member for a number of days.",
-      "resource_type": "Book", "resource_arg": "book",
-      "args": {"book": "entity", "member": "entity", "days": "int"},
-      "entitlements": [{"claim": "(<= {days} maxLoanDays)", "subject_arg": "member", "require": "VALID"}]
-    }
-  }
-}
+DENY
+  Cedar [room1]: permitted by policy0
+  Entitlement [ian]: (<= 4 maxBookingHours) contradicts the policy; the policy gives maxBookingHours = 2
 ```
-- Argument kinds: `entity`, `entity_list` (resource only; every entity must be allowed), `int`, `string`, `bool`.
-- Resource attributes must be ontology properties. Each resource also gets `provenClasses` and `provenAbsentClasses`.
-- Entity arguments other than the resource reach Cedar as `context.<arg>`, `context.<arg>Classes` and
-  `context.<arg>AbsentClasses`, so a policy can relate two entities.
-- An entitlement is an SMT-LIB claim the call must satisfy; it may interpolate only `int` and `bool` arguments.
-  Names such as `maxLoanDays` are declared as `reasoning.outputs` in `agentguard.json`.
 
-### agentguard.json (all optional)
+The policy text said *"The maximum booking length is 2 hours for an intern"*. Nobody wrote code for that rule:
+agentguard compiled it, proved that `ian` is an intern from the ontology, and showed the agent the limit, so it can
+correct itself.
+
+## Highlights
+
+- **Bring your own domain.** Any RDF ontology, any policy documents, any tools. The library contains no domain logic;
+  the same code runs the retail, BI, clinical, library and booking [examples](examples/).
+- **Three kinds of checks, one decision.** *Who may do what* (Cedar), *what a value must be* (SMT, checked by Z3), and
+  *what is true about an entity* (OWL/RDFS reasoning certified by a verified Lean checker).
+- **Fails closed.** Unknown tools, unproven facts, malformed calls and checker errors are all denials.
+- **Explains itself.** Every decision cites the policy sentences, rules and certificates behind it, and is appended
+  to an audit log.
+- **Fits your stack.** Python API, CLI, HTTP API, and a ready-made hook for the Claude Agent SDK.
+- **No LLM at decision time.** An LLM drafts rules at build time (you review them); checking a tool call is
+  deterministic.
+
+## Installation
+
+Requires Python 3.11+ on macOS or Linux.
+
+```bash
+pip install "agentguard[server] @ git+https://github.com/mpetrenk/agentguard"
+agentguard setup leanrdf        # one-time: builds the LeanRDF checker
+```
+
+`setup leanrdf` needs `git` and the Lean toolchain manager (`brew install elan-init` on macOS, or the
+[elan installer](https://github.com/leanprover/elan) on Linux). The first build takes several minutes.
+Building rules and checking answers calls an LLM: set `OPENAI_API_KEY` (or any OpenAI-compatible endpoint with
+`ARC_BASE_URL`).
+
+Extras: `[server]` HTTP API · `[claude]` Claude Agent SDK hook · `[dev]` tests.
+
+## A first project in five files
+
+```bash
+agentguard init rooms
+```
+
+```turtle
+# rooms/ontology.ttl : what exists
+r:Boardroom a owl:Class ; rdfs:subClassOf r:Room .
+r:Intern    a owl:Class ; rdfs:subClassOf r:Employee .
+r:Manager   a owl:Class ; rdfs:subClassOf r:Employee .
+r:board a r:Boardroom .   r:ian a r:Intern .   r:mia a r:Manager .
+```
+
+```markdown
+<!-- rooms/policies/booking-policy.md : the rules, in plain language -->
+1. The maximum booking length is 2 hours for an intern and 8 hours for a manager.
+2. Booking assistants may book rooms for employees.
+3. Only managers may book the boardroom.
+```
 
 ```jsonc
-{
-  "name": "my-project",
-  "ontology": "ontology.ttl",
-  "policies": "policies",
-  "modules": {"facts": true, "reasoning": true, "actions": true},
-  "facts": {
-    "profile": "owl",                 // "owl" (OWL 2 RL/EL rules) or "rdfs"
-    "closed_world": true,             // may "not derived" be treated as "not a member"?
-    "sensitive_classes": [],          // classes where only a proof of absence counts
-    "binary": null                    // path to leanrdf-demo; else $LEANRDF_BIN, then `setup leanrdf`, then $PATH
-  },
-  "reasoning": {
-    "outputs": [{"name": "maxLoanDays", "type": "int", "description": "..."}],
-    "compile_runs": 2,                // compile twice; Z3 checks the two results are equivalent
-    "domain_context": ""
-  },
-  "llm": {"compile_model": "gpt-4.1", "answer_models": ["gpt-4.1", "gpt-4.1-mini"]}
-}
+// rooms/tools.json : what the agent can do
+{ "principal": {"type": "Agent", "attributes": {"role": "String"}},
+  "resource_types": {"Room": {"attributes": []}},
+  "tools": {"book_room": {
+      "resource_type": "Room", "resource_arg": "room",
+      "args": {"room": "entity", "employee": "entity", "hours": "int"},
+      "entitlements": [{"claim": "(<= {hours} maxBookingHours)", "subject_arg": "employee"}]}}}
 ```
 
-## Use from Python and from a Claude agent
+```bash
+agentguard --project rooms build      # compiles 3 sentences into Cedar + SMT rules; review build/report.json
+```
 
 ```python
 from agentguard import Guard
-g = Guard("examples/library")
-g.check_action("lend_book", {"book": "b1", "member": "s1", "days": 14}, {"id": "a1", "role": "librarian"})
+
+guard = Guard("rooms")
+decision = guard.check_action(
+    "book_room", {"room": "board", "employee": "ian", "hours": 1},
+    principal={"id": "bot-1", "role": "booking_assistant"},
+)
+decision["decision"]   # 'DENY'  : interns may not book the boardroom
 ```
 
+The complete version of this project, with the omitted prefixes and settings, is
+[examples/rooms](examples/rooms), and [Getting started](docs/getting-started.md) builds it step by step.
+
+## How it works
+
+```mermaid
+flowchart LR
+  subgraph build["agentguard build (once, LLM-assisted)"]
+    P[policies/*.md] --> L[LLM drafts rules]
+    O[ontology.ttl] --> L
+    T[tools.json] --> L
+    L --> C["Cedar policies<br/>(who may do what)"]
+    L --> S["SMT rules<br/>(what values must be)"]
+    L --> R[report.json for review]
+  end
+  subgraph run["every tool call (deterministic)"]
+    A[agent tool call] --> F["LeanRDF<br/>certified facts"]
+    F --> CE[Cedar]
+    F --> Z[Z3 entitlement check]
+    CE --> D{ALLOW only if both pass}
+    Z --> D
+    D --> LOG[audit log]
+  end
+  C --> CE
+  S --> Z
+```
+
+| Module | Question it answers | Engine | Guarantee |
+|---|---|---|---|
+| **Facts** | What is true about this entity? | [LeanRDF](https://github.com/Volland/rdf-lean) | A proof certificate checked by a verified Lean kernel |
+| **Actions** | May this caller run this tool on this entity? | [Cedar](https://www.cedarpolicy.com) | Default deny, schema-validated policies |
+| **Reasoning** | Is this value or answer what the policy implies? | Z3 SMT solver | `VALID` only if it follows for every case |
+
+Read [How it works](docs/concepts.md) for the trust model, and what is and is not proven.
+
+## Use it with a Claude agent
+
 ```python
+from agentguard import Guard
 from agentguard.integrations.claude import pre_tool_use_hook
 from claude_agent_sdk import ClaudeAgentOptions, HookMatcher
 
-hook = pre_tool_use_hook(guard=g, principal=lambda: session_principal(), tool_prefix="mcp__library__")
+guard = Guard("rooms")
+hook = pre_tool_use_hook(guard=guard, principal=current_session_principal, tool_prefix="mcp__rooms__")
+
 options = ClaudeAgentOptions(hooks={"PreToolUse": [
-    HookMatcher(matcher="mcp__library__.*", hooks=[hook], on_failure="block")]})
+    HookMatcher(matcher="mcp__rooms__.*", hooks=[hook], on_failure="block")]})
 ```
-The principal must come from your session, never from the model. `on_failure="block"` makes a guard error block
-the call. `shadow=True` logs decisions without blocking, for tuning. A full runnable agent is in
-`examples/library/claude_agent.py`.
 
-HTTP API: `POST /v1/check/action`, `POST /v1/check/answer`, `POST /v1/facts`, `POST /v1/entails`,
-`GET /v1/policy`, `GET /v1/info`, `GET /healthz` (interactive docs at `/docs`).
+Denied calls never run; Claude receives the reason and can adjust. See [Claude agents](docs/integrations/claude.md)
+and the runnable [examples/library/claude_agent.py](examples/library/claude_agent.py).
 
-## Examples (same code, four unrelated domains)
+## Examples
 
-| Example | What it exercises | Action cases |
+| Example | What it shows | Cases |
 |---|---|---|
-| `examples/library` | the end-to-end demo, a second entity in a rule, a computed limit | 9/9 |
-| `examples/retail` | RDFS range inference (an untyped item), refund amounts | 10/10 |
-| `examples/bi` | an OWL restriction (a table with a PII column is a PII table), multi-table calls | 8/8 |
-| `examples/clinic` | an OWL restriction (allergy), disjointness, dose formulas | 9/9 |
+| [rooms](examples/rooms) | The quickstart: a computed limit and a class-based permission | 6/6 |
+| [library](examples/library) | End-to-end script, Claude agent, rules that relate two entities | 9/9 |
+| [retail](examples/retail) | Refund amounts with fees, RDFS inference for an untyped item | 10/10 |
+| [bi](examples/bi) | A table is a PII table if any column holds PII (OWL restriction); multi-table queries | 8/8 |
+| [clinic](examples/clinic) | Dose limits by age and weight; an allergy rule over patient *and* drug | 9/9 |
 
-## How "unknown" is handled
+```bash
+python examples/run_cases.py examples/rooms
+```
 
-| Facts status | Meaning | Treated as absent? |
-|---|---|---|
-| ENTAILED | certificate accepted by the verified checker | (member) |
-| REFUTED | checked countermodel (RDFS); downgraded to NOT_DERIVED when the ontology has OWL class axioms | yes |
-| NOT_DERIVED | sound rules derived nothing; not a proof | only if `closed_world` and the class is not in `sensitive_classes` |
-| UNKNOWN | error, timeout, missing binary, inconsistent data | never; checks fail closed |
+## Documentation
 
-Cedar policies may not exclude a class with `!(resource in Class::...)`; the build rejects it and requires
-`resource.provenAbsentClasses.contains(...)`, so a missing fact cannot grant access.
+- [Getting started](docs/getting-started.md): install, build and test a project in 15 minutes
+- [How it works](docs/concepts.md): the three modules, decisions, certificates, the trust model
+- [Writing policies](docs/writing-policies.md): how to phrase rules so they compile correctly
+- Reference: [project files and settings](docs/reference/project.md) · [tools.json](docs/reference/tools.md) ·
+  [CLI](docs/reference/cli.md) · [Python API](docs/reference/python.md) · [HTTP API](docs/reference/http.md)
+- [Claude agents](docs/integrations/claude.md) · [FAQ and limitations](docs/faq.md)
 
-## Limits
-- **Compiled rules can be wrong.** The build checks syntax, schema, consistency, drift between two compilations,
-  and runs the rules on your own data, but it cannot judge meaning. Review `build/report.json` and
-  `build/policies.cedar` after every build.
-- Only class membership is certified; property values are trusted as asserted.
-- Data is loaded from files at startup (small graphs; restart after data changes).
-- Cedar sees one call at a time: no workflow state or "never X after Y" rules.
-- Decimal attributes cannot reach Cedar. No SHACL data validation. One subject entity per answer check.
-- The first certification of an entity can take seconds; `agentguard warm` precomputes and caches.
-- The HTTP server has no authentication; put it behind your own, and take principal attributes from your session.
+## Status
 
-## Roadmap
-- **0.2: RDF triple stores.** Schema from a file or the store; data from any SPARQL 1.1 endpoint (Amazon Neptune
-  first; Jena Fuseki or embedded Oxigraph locally, including uploaded files). The store answers each fact query
-  over its full contents and returns a witness; LeanRDF certifies the witness.
-- Later: labeled property graphs, workflow state and history rules, SHACL validation.
+agentguard is an **alpha research prototype**. It is tested on Python 3.11 to 3.13 on macOS and Linux, but it has
+not been used in production. Know these limits before you rely on it:
 
-## Tests
+- Rules are **drafted by an LLM** and can be wrong in meaning. The build checks syntax, schema, consistency,
+  drift between two compilations, and runs the rules on your data, but a person must review them.
+- Data is loaded from RDF files at startup, which suits graphs up to a few thousand triples.
+- Only class membership is certified; property values are trusted as stored.
+- The HTTP server has no authentication.
 
-    pip install -e ".[dev]"
-    pytest -q          # offline; uses the real Cedar and LeanRDF engines, skips LeanRDF tests if it is not installed
+Next: **0.2 adds RDF triple stores** (any SPARQL 1.1 endpoint, Amazon Neptune first). See the
+[changelog](CHANGELOG.md) and [FAQ](docs/faq.md#roadmap).
+
+## Contributing
+
+Issues and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md). To report a vulnerability, see
+[SECURITY.md](SECURITY.md).
 
 ## License
 
-Apache License 2.0. See `LICENSE` and `NOTICE`.
+[Apache License 2.0](LICENSE). agentguard builds on [LeanRDF](https://github.com/Volland/rdf-lean),
+[Cedar](https://github.com/cedar-policy/cedar), [Z3](https://github.com/Z3Prover/z3) and
+[rdflib](https://github.com/RDFLib/rdflib); see [NOTICE](NOTICE).

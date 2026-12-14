@@ -12,7 +12,7 @@ def cases(name):
     return [(name, c) for c in json.loads((FIX / name / "cases.json").read_text())]
 
 
-@pytest.mark.parametrize("name,case", cases("retail") + cases("bi") + cases("clinic"),
+@pytest.mark.parametrize("name,case", cases("retail") + cases("bi") + cases("clinic") + cases("rooms"),
                          ids=lambda x: x["label"][:60] if isinstance(x, dict) else x)
 def test_action_cases(app, name, case):
     a = app(name)

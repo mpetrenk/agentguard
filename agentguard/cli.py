@@ -40,20 +40,44 @@ def _val(s: str):
 
 
 def main() -> int:
-    p = argparse.ArgumentParser(prog="agentguard")
-    p.add_argument("--project", default=os.environ.get("AGENTGUARD_PROJECT", "."))
-    sub = p.add_subparsers(dest="cmd", required=True)
-    i = sub.add_parser("init"); i.add_argument("dir")
-    for c in ("build", "info", "warm"):
-        sub.add_parser(c)
-    f = sub.add_parser("facts"); f.add_argument("entity")
-    e = sub.add_parser("entails"); e.add_argument("entity"); e.add_argument("cls")
-    a = sub.add_parser("action"); a.add_argument("tool"); a.add_argument("args", nargs="*")
-    a.add_argument("--principal", required=True, help="JSON object")
-    n = sub.add_parser("answer"); n.add_argument("-q", "--question", required=True)
-    n.add_argument("-a", "--answer", required=True); n.add_argument("--subject")
-    s = sub.add_parser("serve"); s.add_argument("--port", type=int, default=8088)
-    su = sub.add_parser("setup"); su.add_argument("component", choices=["leanrdf"])
+    from . import __version__
+    p = argparse.ArgumentParser(
+        prog="agentguard",
+        description="Guardrails for AI agents, compiled from your ontology and policy documents.",
+        epilog="examples:\n"
+               "  agentguard init my-project\n"
+               "  agentguard --project my-project build\n"
+               "  agentguard --project my-project action lend_book book=b1 member=s1 days=14 \\\n"
+               "      --principal '{\"id\": \"agent-1\", \"role\": \"librarian\"}'\n\n"
+               "docs: https://github.com/mpetrenk/agentguard/tree/main/docs",
+        formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--version", action="version", version=f"agentguard {__version__}")
+    p.add_argument("--project", default=os.environ.get("AGENTGUARD_PROJECT", "."), metavar="DIR",
+                   help="project directory (default: $AGENTGUARD_PROJECT or the current directory)")
+    sub = p.add_subparsers(dest="cmd", required=True, metavar="COMMAND")
+    i = sub.add_parser("init", help="create an empty project")
+    i.add_argument("dir", help="directory to create")
+    sub.add_parser("build", help="compile policies into Cedar and SMT rules (uses the LLM)")
+    sub.add_parser("info", help="show what the project contains and whether LeanRDF is available")
+    sub.add_parser("warm", help="certify facts for every entity and cache them (no LLM)")
+    f = sub.add_parser("facts", help="certified facts about one entity")
+    f.add_argument("entity", help="entity id, prefix:name or full IRI")
+    e = sub.add_parser("entails", help="check one class membership with a certificate")
+    e.add_argument("entity"); e.add_argument("cls", metavar="CLASS")
+    a = sub.add_parser("action", help="check a tool call (Cedar + entitlements, no LLM)")
+    a.add_argument("tool")
+    a.add_argument("args", nargs="*", metavar="KEY=VALUE",
+                   help="tool arguments; values are parsed as JSON when possible, e.g. days=14 tables='[\"a\",\"b\"]'")
+    a.add_argument("--principal", required=True, metavar="JSON",
+                   help='the caller, e.g. \'{"id": "agent-1", "role": "librarian"}\'')
+    n = sub.add_parser("answer", help="check an agent's answer against the rules (uses the LLM)")
+    n.add_argument("-q", "--question", required=True)
+    n.add_argument("-a", "--answer", required=True)
+    n.add_argument("--subject", help="entity the answer is about (its certified facts are used)")
+    s = sub.add_parser("serve", help="run the HTTP API (needs agentguard[server])")
+    s.add_argument("--port", type=int, default=8088)
+    su = sub.add_parser("setup", help="install external components")
+    su.add_argument("component", choices=["leanrdf"], help="leanrdf: build and verify the LeanRDF checker")
     su.add_argument("--prefix", help="where to clone and build rdf-lean")
     ns = p.parse_args()
 

@@ -1,0 +1,10 @@
+{
+  "policy0": [
+    "Booking assistants may book rooms for employees.",
+    "Only managers may book the boardroom."
+  ],
+  "policy1": [
+    "Booking assistants may book rooms for employees.",
+    "Only managers may book the boardroom."
+  ]
+}
