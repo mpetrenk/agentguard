@@ -46,7 +46,7 @@ correct itself.
 
 - **Bring your own domain.** Any RDF ontology, any policy documents, any tools. The library contains no domain logic;
   the same code runs the retail, BI, clinical, library and booking [examples](examples/).
-- **Three kinds of checks, one decision.** *Who may do what* (Cedar), *what a value must be* (SMT, checked by Z3), and
+- **Three kinds of checks, one decision.** *Who may do what* (Cedar), *what a value must be* (SMT, checked by [Z3](https://github.com/Z3Prover/z3)), and
   *what is true about an entity* (OWL/RDFS reasoning certified by a verified Lean checker).
 - **Fails closed.** Unknown tools, unproven facts, malformed calls and checker errors are all denials.
 - **Explains itself.** Every decision cites the policy sentences, rules and certificates behind it, and is appended
@@ -148,7 +148,7 @@ flowchart LR
 |---|---|---|---|
 | **Facts** | What is true about this entity? | [LeanRDF](https://github.com/Volland/rdf-lean) | A proof certificate checked by a verified Lean kernel |
 | **Actions** | May this caller run this tool on this entity? | [Cedar](https://www.cedarpolicy.com) | Default deny, schema-validated policies |
-| **Reasoning** | Is this value or answer what the policy implies? | Z3 SMT solver | `VALID` only if it follows for every case |
+| **Reasoning** | Is this value or answer what the policy implies? | [Z3 SMT solver](https://github.com/Z3Prover/z3) | `VALID` only if it follows for every case |
 
 Read [How it works](docs/concepts.md) for the trust model, and what is and is not proven.
 
