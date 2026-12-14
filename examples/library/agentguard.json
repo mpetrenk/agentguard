@@ -1,0 +1,8 @@
+{
+  "name": "library",
+  "reasoning": {
+    "outputs": [
+      {"name": "maxLoanDays", "type": "int", "description": "the longest loan in days this member may have"}
+    ]
+  }
+}

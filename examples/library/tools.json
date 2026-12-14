@@ -1,0 +1,21 @@
+{
+  "principal": {
+    "type": "Agent",
+    "attributes": {"role": "String"},
+    "notes": "role is 'librarian' or 'assistant'."
+  },
+  "resource_types": {
+    "Book": {"attributes": []}
+  },
+  "tools": {
+    "lend_book": {
+      "description": "Lend a book to a member for a number of days.",
+      "resource_type": "Book",
+      "resource_arg": "book",
+      "args": {"book": "entity", "member": "entity", "days": "int"},
+      "entitlements": [
+        {"claim": "(<= {days} maxLoanDays)", "subject_arg": "member", "require": "VALID"}
+      ]
+    }
+  }
+}

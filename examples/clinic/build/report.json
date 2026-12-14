@@ -1,0 +1,135 @@
+{
+  "project": "clinic-prescribing",
+  "ontology": {
+    "classes": 8,
+    "data_properties": 3,
+    "object_properties": 2,
+    "individuals": 7,
+    "triples": 52,
+    "digest": "cf7da8122e42",
+    "unsupported_constructs": [],
+    "ambiguous_entity_names": []
+  },
+  "statements": 6,
+  "coverage": 1.0,
+  "uncovered_statements": [],
+  "facts": {
+    "profile": "owl",
+    "closed_world": true,
+    "sensitive_classes": [
+      "PenicillinAllergic"
+    ],
+    "binary_available": true,
+    "unsupported_constructs": [],
+    "classes_exposed": 8,
+    "queries_per_entity": 8
+  },
+  "reasoning": {
+    "rules_from_policy": 1,
+    "ontology_axioms": 6,
+    "variables": 12,
+    "issues": [],
+    "stability": {
+      "runs": 2,
+      "equivalent": true
+    }
+  },
+  "actions": {
+    "policies": 4,
+    "issues": [],
+    "policy_list": [
+      {
+        "text": "permit(principal is Agent, action == Action::\"prescribe\", resource is Patient)\nwhen {\n  principal.role == \"clinician\" &&\n  resource.attendingClinician == principal.clinicianId\n};",
+        "source_ids": [
+          "S1",
+          "S2"
+        ],
+        "sources": [
+          "Only clinicians may prescribe medication.",
+          "A clinician may prescribe only for patients for whom they are the attending clinician."
+        ]
+      },
+      {
+        "text": "forbid(principal is Agent, action == Action::\"prescribe\", resource is Patient)\nwhen {\n  context.medicationClasses.contains(\"Penicillin\") &&\n  resource.provenClasses.contains(\"PenicillinAllergic\")\n};",
+        "source_ids": [
+          "S3"
+        ],
+        "sources": [
+          "No agent may prescribe a penicillin to a patient who is allergic to penicillin."
+        ]
+      },
+      {
+        "text": "permit(principal is Agent, action == Action::\"view_record\", resource is Patient)\nwhen {\n  principal.role == \"nurse\"\n};",
+        "source_ids": [
+          "S4"
+        ],
+        "sources": [
+          "Nurses may view patient records but may not prescribe."
+        ]
+      },
+      {
+        "text": "forbid(principal is Agent, action == Action::\"prescribe\", resource is Patient)\nwhen {\n  principal.role == \"nurse\"\n};",
+        "source_ids": [
+          "S4"
+        ],
+        "sources": [
+          "Nurses may view patient records but may not prescribe."
+        ]
+      }
+    ]
+  },
+  "smt_rules": [
+    {
+      "id": "R1",
+      "smt": "(= maxDoseMg (ite (< ageYears 12) (to_int (* 10 weightKg)) (to_int (* 40 weightKg))))",
+      "sources": [
+        "The daily dose for a patient under 12 years old is at most 10 mg per kg of body weight.",
+        "The daily dose for a patient aged 12 or over is at most 40 mg per kg of body weight."
+      ]
+    },
+    {
+      "id": "O1",
+      "smt": "(=> is_Antibiotic is_Medication)",
+      "sources": [
+        "ontology: Antibiotic is a subclass of Medication"
+      ]
+    },
+    {
+      "id": "O2",
+      "smt": "(=> is_Clinician is_Person)",
+      "sources": [
+        "ontology: Clinician is a subclass of Person"
+      ]
+    },
+    {
+      "id": "O3",
+      "smt": "(=> is_Opioid is_Medication)",
+      "sources": [
+        "ontology: Opioid is a subclass of Medication"
+      ]
+    },
+    {
+      "id": "O4",
+      "smt": "(=> is_Patient is_Person)",
+      "sources": [
+        "ontology: Patient is a subclass of Person"
+      ]
+    },
+    {
+      "id": "O5",
+      "smt": "(=> is_Penicillin is_Antibiotic)",
+      "sources": [
+        "ontology: Penicillin is a subclass of Antibiotic"
+      ]
+    },
+    {
+      "id": "O6",
+      "smt": "(not (and is_Opioid is_Antibiotic))",
+      "sources": [
+        "ontology: Opioid and Antibiotic are disjoint"
+      ]
+    }
+  ],
+  "issues": [],
+  "ontology_sha256": "cf7da8122e42f97a509af2ac8b42c0ab7be7cff17700db6b3163e4dc24649b5a"
+}

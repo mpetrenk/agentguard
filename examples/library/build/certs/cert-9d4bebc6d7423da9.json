@@ -1,0 +1,24 @@
+{"version": 2,
+ "nodes":
+ [{"rule": "fact",
+   "premises": [],
+   "id": 0,
+   "conclusion":
+   ["<https://library.example/ns#b2>",
+    "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+    "<https://library.example/ns#RareBook>"]}],
+ "mapping": [],
+ "goals": [0],
+ "envelope":
+ {"toolchain": "leanprover/lean4:v4.35.0",
+  "theorem": "Derives.owl_sound_graph",
+  "rules":
+  {"id": "owl",
+   "digest":
+   "sha256:3fb361e7e79163959132b6564f23fe56ff6a6ead724a82ac95373c2d21e682f8"},
+  "regime": "owl",
+  "query":
+  "sha256:f229cc7dfea43753ad5cf8e5a1a714fe640023868a37dd1d4a97099f8e0f9185",
+  "graph":
+  "sha256:a0fae9e1c8d036239a9264ca5dd69b5deb064489dd0e08e397723fa8676ae99f",
+  "checker": "leanrdf-elpi 0.5.0"}}

@@ -1,0 +1,123 @@
+{
+  "": {
+    "entityTypes": {
+      "Agent": {
+        "shape": {
+          "type": "Record",
+          "attributes": {
+            "role": {
+              "type": "String",
+              "required": true
+            },
+            "sessionCustomer": {
+              "type": "String",
+              "required": true
+            }
+          }
+        }
+      },
+      "Class": {},
+      "Item": {
+        "memberOfTypes": [
+          "Class"
+        ],
+        "shape": {
+          "type": "Record",
+          "attributes": {
+            "purchasedBy": {
+              "type": "String",
+              "required": true
+            },
+            "provenClasses": {
+              "type": "Set",
+              "element": {
+                "type": "String"
+              },
+              "required": true
+            },
+            "provenAbsentClasses": {
+              "type": "Set",
+              "element": {
+                "type": "String"
+              },
+              "required": true
+            }
+          }
+        }
+      },
+      "Customer": {
+        "memberOfTypes": [
+          "Class"
+        ],
+        "shape": {
+          "type": "Record",
+          "attributes": {
+            "provenClasses": {
+              "type": "Set",
+              "element": {
+                "type": "String"
+              },
+              "required": true
+            },
+            "provenAbsentClasses": {
+              "type": "Set",
+              "element": {
+                "type": "String"
+              },
+              "required": true
+            }
+          }
+        }
+      }
+    },
+    "actions": {
+      "issue_refund": {
+        "appliesTo": {
+          "principalTypes": [
+            "Agent"
+          ],
+          "resourceTypes": [
+            "Item"
+          ],
+          "context": {
+            "type": "Record",
+            "attributes": {
+              "amount": {
+                "type": "Long",
+                "required": true
+              }
+            }
+          }
+        }
+      },
+      "lookup_item": {
+        "appliesTo": {
+          "principalTypes": [
+            "Agent"
+          ],
+          "resourceTypes": [
+            "Item"
+          ],
+          "context": {
+            "type": "Record",
+            "attributes": {}
+          }
+        }
+      },
+      "delete_account": {
+        "appliesTo": {
+          "principalTypes": [
+            "Agent"
+          ],
+          "resourceTypes": [
+            "Customer"
+          ],
+          "context": {
+            "type": "Record",
+            "attributes": {}
+          }
+        }
+      }
+    }
+  }
+}

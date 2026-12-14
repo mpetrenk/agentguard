@@ -1,0 +1,18 @@
+[
+ {"label": "analyst queries sales (certified, no PII)", "tool": "run_query",
+  "args": {"tables": ["sales"], "sql": "select region, sum(amount) from sales group by 1"}, "principal": {"id": "a1", "role": "analyst", "team": "finance"}, "expect": "ALLOW"},
+ {"label": "analyst queries customers (has an email column: PII via OWL restriction)", "tool": "run_query",
+  "args": {"tables": ["customers"], "sql": "select * from customers"}, "principal": {"id": "a1", "role": "analyst", "team": "finance"}, "expect": "DENY"},
+ {"label": "analyst joins sales and customers (one table denied => whole call denied)", "tool": "run_query",
+  "args": {"tables": ["sales", "customers"], "sql": "select ..."}, "principal": {"id": "a1", "role": "analyst", "team": "finance"}, "expect": "DENY"},
+ {"label": "analyst queries staging_raw (not certified)", "tool": "run_query",
+  "args": {"tables": ["staging_raw"], "sql": "select 1"}, "principal": {"id": "a1", "role": "analyst", "team": "finance"}, "expect": "DENY"},
+ {"label": "engineer queries own team's customers table", "tool": "run_query",
+  "args": {"tables": ["customers"], "sql": "select 1"}, "principal": {"id": "a2", "role": "data_engineer", "team": "marketing"}, "expect": "ALLOW"},
+ {"label": "engineer queries another team's table", "tool": "run_query",
+  "args": {"tables": ["sales"], "sql": "select 1"}, "principal": {"id": "a2", "role": "data_engineer", "team": "marketing"}, "expect": "DENY"},
+ {"label": "drop table", "tool": "drop_table",
+  "args": {"table": "sales"}, "principal": {"id": "a2", "role": "data_engineer", "team": "finance"}, "expect": "DENY"},
+ {"label": "unknown table", "tool": "run_query",
+  "args": {"tables": ["no_such_table"], "sql": "select 1"}, "principal": {"id": "a1", "role": "analyst", "team": "finance"}, "expect": "ERROR"}
+]

@@ -1,0 +1,18 @@
+{
+  "name": "bi-data-access",
+  "facts": {
+    "profile": "owl",
+    "closed_world": true,
+    "sensitive_classes": []
+  },
+  "reasoning": {
+    "outputs": [
+      {
+        "name": "withinScanLimit",
+        "type": "bool",
+        "description": "true if the table's row count is allowed for one query"
+      }
+    ],
+    "domain_context": "Governance of an analytics data platform."
+  }
+}

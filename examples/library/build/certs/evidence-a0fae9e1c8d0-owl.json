@@ -1,0 +1,242 @@
+[
+ {
+  "entity": "https://library.example/ns#b1",
+  "cls": "Member",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "https://library.example/ns#b1",
+  "cls": "Faculty",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "https://library.example/ns#b1",
+  "cls": "Book",
+  "status": "ENTAILED",
+  "detail": "Verdict: ENTAILED. The certificate was accepted by the verified checker (compiled).",
+  "cert": "cert-ff35dc891c6e299f.json",
+  "cert_sha256": "416aba61031b3b0292cf2e38e80fbb6af3903c5caf37bf177478f5e04f076fe2"
+ },
+ {
+  "entity": "https://library.example/ns#b1",
+  "cls": "RareBook",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "https://library.example/ns#b1",
+  "cls": "ReferenceBook",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "https://library.example/ns#b1",
+  "cls": "Student",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "https://library.example/ns#b2",
+  "cls": "Book",
+  "status": "ENTAILED",
+  "detail": "Verdict: ENTAILED. The certificate was accepted by the verified checker (compiled).",
+  "cert": "cert-59589b2c2bb7f620.json",
+  "cert_sha256": "9e50db5bf17b9889f44210ec718c925f683cf73eec2f7606ea86e0a1df803796"
+ },
+ {
+  "entity": "https://library.example/ns#b2",
+  "cls": "Faculty",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "https://library.example/ns#b2",
+  "cls": "Member",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "https://library.example/ns#b2",
+  "cls": "RareBook",
+  "status": "ENTAILED",
+  "detail": "Verdict: ENTAILED. The certificate was accepted by the verified checker (compiled).",
+  "cert": "cert-9d4bebc6d7423da9.json",
+  "cert_sha256": "0e299d9ec20a816d99360a9b4d7121f2b01dc3cedf51d9854a4d2aafaf268e05"
+ },
+ {
+  "entity": "https://library.example/ns#b2",
+  "cls": "ReferenceBook",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "https://library.example/ns#b2",
+  "cls": "Student",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "https://library.example/ns#b3",
+  "cls": "Faculty",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "https://library.example/ns#b3",
+  "cls": "Member",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "https://library.example/ns#b3",
+  "cls": "RareBook",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "https://library.example/ns#b3",
+  "cls": "Book",
+  "status": "ENTAILED",
+  "detail": "Verdict: ENTAILED. The certificate was accepted by the verified checker (compiled).",
+  "cert": "cert-d92daa7109aff50e.json",
+  "cert_sha256": "c83e8773ba1371a91c71b7e097bda53af42dec0496587808c823b71c6114e500"
+ },
+ {
+  "entity": "https://library.example/ns#b3",
+  "cls": "ReferenceBook",
+  "status": "ENTAILED",
+  "detail": "Verdict: ENTAILED. The certificate was accepted by the verified checker (compiled).",
+  "cert": "cert-9b008ab86fe6de09.json",
+  "cert_sha256": "305dffaa8d9884473c43244345e8ee9fdd4f7f03e8e5793b11636a276547aad4"
+ },
+ {
+  "entity": "https://library.example/ns#b3",
+  "cls": "Student",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "https://library.example/ns#f1",
+  "cls": "Member",
+  "status": "ENTAILED",
+  "detail": "Verdict: ENTAILED. The certificate was accepted by the verified checker (compiled).",
+  "cert": "cert-6feae4e816af34ad.json",
+  "cert_sha256": "1e163fd0206cdeeed52ac562fb9728f94433f7476f5c70b012e27d95803ba12e"
+ },
+ {
+  "entity": "https://library.example/ns#f1",
+  "cls": "Faculty",
+  "status": "ENTAILED",
+  "detail": "Verdict: ENTAILED. The certificate was accepted by the verified checker (compiled).",
+  "cert": "cert-377a7ff1c08d32f4.json",
+  "cert_sha256": "fd63819e03fbd4b786e95eddd55184f7752118ad6e74478c63b000b660d6bf2b"
+ },
+ {
+  "entity": "https://library.example/ns#f1",
+  "cls": "Book",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "https://library.example/ns#f1",
+  "cls": "RareBook",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "https://library.example/ns#f1",
+  "cls": "Student",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "https://library.example/ns#f1",
+  "cls": "ReferenceBook",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "https://library.example/ns#s1",
+  "cls": "Member",
+  "status": "ENTAILED",
+  "detail": "Verdict: ENTAILED. The certificate was accepted by the verified checker (compiled).",
+  "cert": "cert-0915837f4ad26803.json",
+  "cert_sha256": "89ae94d4e2764b817869859113a0cf9ed2ef0b37c488671ce94c4b4921c08ba0"
+ },
+ {
+  "entity": "https://library.example/ns#s1",
+  "cls": "Faculty",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "https://library.example/ns#s1",
+  "cls": "Book",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "https://library.example/ns#s1",
+  "cls": "RareBook",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "https://library.example/ns#s1",
+  "cls": "ReferenceBook",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "https://library.example/ns#s1",
+  "cls": "Student",
+  "status": "ENTAILED",
+  "detail": "Verdict: ENTAILED. The certificate was accepted by the verified checker (compiled).",
+  "cert": "cert-e0d3ccb98501173a.json",
+  "cert_sha256": "fe4cd3eddec4e83f6ac5bd1c5b0c94124a48c83e2ee25df9a686ff005177d1c4"
+ }
+]

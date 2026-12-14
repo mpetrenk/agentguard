@@ -1,0 +1,73 @@
+{"version": 2,
+ "nodes":
+ [{"rule": "fact",
+   "premises": [],
+   "id": 0,
+   "conclusion":
+   ["<https://hospital.example/ns/PenicillinAllergic>",
+    "<http://www.w3.org/2002/07/owl#equivalentClass>",
+    "_:cb0"]},
+  {"rule": "fact",
+   "premises": [],
+   "id": 1,
+   "conclusion":
+   ["<https://hospital.example/ns/amoxicillin>",
+    "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+    "<https://hospital.example/ns/Penicillin>"]},
+  {"rule": "fact",
+   "premises": [],
+   "id": 2,
+   "conclusion":
+   ["<https://hospital.example/ns/p2>",
+    "<https://hospital.example/ns/allergicTo>",
+    "<https://hospital.example/ns/amoxicillin>"]},
+  {"rule": "fact",
+   "premises": [],
+   "id": 3,
+   "conclusion":
+   ["_:cb0",
+    "<http://www.w3.org/2002/07/owl#onProperty>",
+    "<https://hospital.example/ns/allergicTo>"]},
+  {"rule": "fact",
+   "premises": [],
+   "id": 4,
+   "conclusion":
+   ["_:cb0",
+    "<http://www.w3.org/2002/07/owl#someValuesFrom>",
+    "<https://hospital.example/ns/Penicillin>"]},
+  {"rule": "cls-svf1",
+   "premises": [4, 3, 2, 1],
+   "id": 5,
+   "conclusion":
+   ["<https://hospital.example/ns/p2>",
+    "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+    "_:cb0"]},
+  {"rule": "scm-eqc1-b",
+   "premises": [0],
+   "id": 6,
+   "conclusion":
+   ["_:cb0",
+    "<http://www.w3.org/2000/01/rdf-schema#subClassOf>",
+    "<https://hospital.example/ns/PenicillinAllergic>"]},
+  {"rule": "rdfs9",
+   "premises": [6, 5],
+   "id": 7,
+   "conclusion":
+   ["<https://hospital.example/ns/p2>",
+    "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+    "<https://hospital.example/ns/PenicillinAllergic>"]}],
+ "mapping": [],
+ "goals": [7],
+ "envelope":
+ {"toolchain": "leanprover/lean4:v4.35.0",
+  "theorem": "Derives.owl_sound_graph",
+  "rules":
+  {"id": "owl",
+   "digest":
+   "sha256:3fb361e7e79163959132b6564f23fe56ff6a6ead724a82ac95373c2d21e682f8"},
+  "regime": "owl",
+  "query":
+  "sha256:e5d6e09e4592b439c846d8d26793d7e49fa458e66a54f004142ed9c828064e74",
+  "graph":
+  "sha256:c048004d0c7bd511a197d0ae927eb9ad5ce135dd50753499bd147346d7bd495a",
+  "checker": "leanrdf-elpi 0.5.0"}}

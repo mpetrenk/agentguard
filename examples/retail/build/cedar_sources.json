@@ -1,0 +1,16 @@
+{
+  "policy0": [
+    "Support agents may issue refunds of up to 100 dollars.",
+    "An agent may act on a product only if it was purchased by the customer of the current session."
+  ],
+  "policy1": [
+    "Managers may issue refunds of any amount.",
+    "An agent may act on a product only if it was purchased by the customer of the current session."
+  ],
+  "policy2": [
+    "Agents may look up any product purchased by the customer of the current session."
+  ],
+  "policy3": [
+    "No agent may delete a customer account."
+  ]
+}

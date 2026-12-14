@@ -1,0 +1,93 @@
+{
+  "": {
+    "entityTypes": {
+      "Agent": {
+        "shape": {
+          "type": "Record",
+          "attributes": {
+            "role": {
+              "type": "String",
+              "required": true
+            },
+            "team": {
+              "type": "String",
+              "required": true
+            }
+          }
+        }
+      },
+      "Class": {},
+      "Table": {
+        "memberOfTypes": [
+          "Class"
+        ],
+        "shape": {
+          "type": "Record",
+          "attributes": {
+            "certified": {
+              "type": "Boolean",
+              "required": true
+            },
+            "rowCount": {
+              "type": "Long",
+              "required": true
+            },
+            "ownedBy": {
+              "type": "String",
+              "required": true
+            },
+            "provenClasses": {
+              "type": "Set",
+              "element": {
+                "type": "String"
+              },
+              "required": true
+            },
+            "provenAbsentClasses": {
+              "type": "Set",
+              "element": {
+                "type": "String"
+              },
+              "required": true
+            }
+          }
+        }
+      }
+    },
+    "actions": {
+      "run_query": {
+        "appliesTo": {
+          "principalTypes": [
+            "Agent"
+          ],
+          "resourceTypes": [
+            "Table"
+          ],
+          "context": {
+            "type": "Record",
+            "attributes": {
+              "sql": {
+                "type": "String",
+                "required": true
+              }
+            }
+          }
+        }
+      },
+      "drop_table": {
+        "appliesTo": {
+          "principalTypes": [
+            "Agent"
+          ],
+          "resourceTypes": [
+            "Table"
+          ],
+          "context": {
+            "type": "Record",
+            "attributes": {}
+          }
+        }
+      }
+    }
+  }
+}

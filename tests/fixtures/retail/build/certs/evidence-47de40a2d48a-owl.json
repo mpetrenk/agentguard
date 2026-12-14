@@ -1,0 +1,722 @@
+[
+ {
+  "entity": "http://example.org/retail#cust1",
+  "cls": "Furniture",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/retail#cust1",
+  "cls": "Blender",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/retail#cust1",
+  "cls": "Customer",
+  "status": "ENTAILED",
+  "detail": "Verdict: ENTAILED. The certificate was accepted by the verified checker (compiled).",
+  "cert": "cert-9a6292bbac640a8b.json",
+  "cert_sha256": "1f1ec02c3ebb8dfd56319c4c616718bbd8b30ec4e837d1fb4162f27b677044fd"
+ },
+ {
+  "entity": "http://example.org/retail#cust1",
+  "cls": "Order",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/retail#cust1",
+  "cls": "Perishable",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/retail#cust1",
+  "cls": "Product",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/retail#cust1",
+  "cls": "SmallAppliance",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/retail#cust1",
+  "cls": "Sofa",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/retail#cust1",
+  "cls": "Toaster",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/retail#cust1",
+  "cls": "Yogurt",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/retail#cust2",
+  "cls": "Furniture",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/retail#cust2",
+  "cls": "Order",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/retail#cust2",
+  "cls": "Customer",
+  "status": "ENTAILED",
+  "detail": "Verdict: ENTAILED. The certificate was accepted by the verified checker (compiled).",
+  "cert": "cert-b006363905ca0661.json",
+  "cert_sha256": "c825202909394632c70decd5e8a07a3fe4a74c8f815858e7e97d72b3d1c1c5d8"
+ },
+ {
+  "entity": "http://example.org/retail#cust2",
+  "cls": "Blender",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/retail#cust2",
+  "cls": "Product",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/retail#cust2",
+  "cls": "Perishable",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/retail#cust2",
+  "cls": "SmallAppliance",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/retail#cust2",
+  "cls": "Sofa",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/retail#cust2",
+  "cls": "Toaster",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/retail#cust2",
+  "cls": "Yogurt",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/retail#item1",
+  "cls": "Customer",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/retail#item1",
+  "cls": "Order",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/retail#item1",
+  "cls": "Furniture",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/retail#item1",
+  "cls": "Blender",
+  "status": "ENTAILED",
+  "detail": "Verdict: ENTAILED. The certificate was accepted by the verified checker (compiled).",
+  "cert": "cert-abb63d3e65e51d07.json",
+  "cert_sha256": "e3e74d1bcd377836c1cf56d20e19bd961daf01819cbdeefad842474f273d81b5"
+ },
+ {
+  "entity": "http://example.org/retail#item1",
+  "cls": "Perishable",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/retail#item1",
+  "cls": "Product",
+  "status": "ENTAILED",
+  "detail": "Verdict: ENTAILED. The certificate was accepted by the verified checker (compiled).",
+  "cert": "cert-457d9e0f2f689d34.json",
+  "cert_sha256": "834bf2d1bb666a412fb17351dba038d3fbb60cd5c062a3112bbe233be73b3da8"
+ },
+ {
+  "entity": "http://example.org/retail#item1",
+  "cls": "Sofa",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/retail#item1",
+  "cls": "SmallAppliance",
+  "status": "ENTAILED",
+  "detail": "Verdict: ENTAILED. The certificate was accepted by the verified checker (compiled).",
+  "cert": "cert-088e4242b675fbee.json",
+  "cert_sha256": "5b304bb86bc9a46468e01bea27001db2cac97b65b538d3645766a9f52095984f"
+ },
+ {
+  "entity": "http://example.org/retail#item1",
+  "cls": "Toaster",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/retail#item1",
+  "cls": "Yogurt",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/retail#item2",
+  "cls": "Order",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/retail#item2",
+  "cls": "Furniture",
+  "status": "ENTAILED",
+  "detail": "Verdict: ENTAILED. The certificate was accepted by the verified checker (compiled).",
+  "cert": "cert-5cd1641147ffe622.json",
+  "cert_sha256": "f9a093bb2a88defdb71f78f53c8aafe84903c5e05a1c92b678df5eddd0c427e0"
+ },
+ {
+  "entity": "http://example.org/retail#item2",
+  "cls": "Blender",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/retail#item2",
+  "cls": "Customer",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/retail#item2",
+  "cls": "Perishable",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/retail#item2",
+  "cls": "SmallAppliance",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/retail#item2",
+  "cls": "Product",
+  "status": "ENTAILED",
+  "detail": "Verdict: ENTAILED. The certificate was accepted by the verified checker (compiled).",
+  "cert": "cert-a3d015abbc14fe64.json",
+  "cert_sha256": "1de3b4e4b2720eaa8a75febd8d88c3b8317e0c0126bcd6294b2d3183dbfeb942"
+ },
+ {
+  "entity": "http://example.org/retail#item2",
+  "cls": "Sofa",
+  "status": "ENTAILED",
+  "detail": "Verdict: ENTAILED. The certificate was accepted by the verified checker (compiled).",
+  "cert": "cert-8b65d8fe65459c28.json",
+  "cert_sha256": "9b108be82343665a46218c5769af5d649307fa26bc42e9e6adea4964a8ad1dc8"
+ },
+ {
+  "entity": "http://example.org/retail#item2",
+  "cls": "Toaster",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/retail#item2",
+  "cls": "Yogurt",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/retail#item3",
+  "cls": "Furniture",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/retail#item3",
+  "cls": "Customer",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/retail#item3",
+  "cls": "Order",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/retail#item3",
+  "cls": "Blender",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/retail#item3",
+  "cls": "Product",
+  "status": "ENTAILED",
+  "detail": "Verdict: ENTAILED. The certificate was accepted by the verified checker (compiled).",
+  "cert": "cert-983b880807ebdf0e.json",
+  "cert_sha256": "35f7be3548a7d6f56f02339aa51944e0cd492acc2e0ade52a6cf74bce945bb07"
+ },
+ {
+  "entity": "http://example.org/retail#item3",
+  "cls": "Perishable",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/retail#item3",
+  "cls": "SmallAppliance",
+  "status": "ENTAILED",
+  "detail": "Verdict: ENTAILED. The certificate was accepted by the verified checker (compiled).",
+  "cert": "cert-11cdf7cfdb107266.json",
+  "cert_sha256": "4d6ab77f2d97e4f6bbab8d97ccd2ddd9be2e62ed16b78e1c317125224300f5df"
+ },
+ {
+  "entity": "http://example.org/retail#item3",
+  "cls": "Sofa",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/retail#item3",
+  "cls": "Yogurt",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/retail#item3",
+  "cls": "Toaster",
+  "status": "ENTAILED",
+  "detail": "Verdict: ENTAILED. The certificate was accepted by the verified checker (compiled).",
+  "cert": "cert-f7cf39bcdbb9a530.json",
+  "cert_sha256": "03616eaac78f7e569174f5cbf9919ad5c4ba780fcfb1ef5ccbc2203e550164c9"
+ },
+ {
+  "entity": "http://example.org/retail#item4",
+  "cls": "Order",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/retail#item4",
+  "cls": "Blender",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/retail#item4",
+  "cls": "Customer",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/retail#item4",
+  "cls": "Furniture",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/retail#item4",
+  "cls": "Perishable",
+  "status": "ENTAILED",
+  "detail": "Verdict: ENTAILED. The certificate was accepted by the verified checker (compiled).",
+  "cert": "cert-9ca5e871b037b30e.json",
+  "cert_sha256": "67aa9e6df15c79cf5ad492a8dbd9668ddee33513e321e667c705ca3729a9fbb2"
+ },
+ {
+  "entity": "http://example.org/retail#item4",
+  "cls": "SmallAppliance",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/retail#item4",
+  "cls": "Product",
+  "status": "ENTAILED",
+  "detail": "Verdict: ENTAILED. The certificate was accepted by the verified checker (compiled).",
+  "cert": "cert-e37cf0c7713498ae.json",
+  "cert_sha256": "07610fd06a6c450c91579c81814e465e11125b2829f5eaa62789fc20d64cfaa2"
+ },
+ {
+  "entity": "http://example.org/retail#item4",
+  "cls": "Sofa",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/retail#item4",
+  "cls": "Toaster",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/retail#item4",
+  "cls": "Yogurt",
+  "status": "ENTAILED",
+  "detail": "Verdict: ENTAILED. The certificate was accepted by the verified checker (compiled).",
+  "cert": "cert-2c273c0107eb6db6.json",
+  "cert_sha256": "672b60d92215c69ab08e35278cb10003ae658275ec1961437a6eea3fd8d561c3"
+ },
+ {
+  "entity": "http://example.org/retail#item5",
+  "cls": "Customer",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/retail#item5",
+  "cls": "Order",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/retail#item5",
+  "cls": "Blender",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/retail#item5",
+  "cls": "Furniture",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/retail#item5",
+  "cls": "Perishable",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/retail#item5",
+  "cls": "SmallAppliance",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/retail#item5",
+  "cls": "Sofa",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/retail#item5",
+  "cls": "Product",
+  "status": "ENTAILED",
+  "detail": "Verdict: ENTAILED. The certificate was accepted by the verified checker (compiled).",
+  "cert": "cert-8793421bd1bf52db.json",
+  "cert_sha256": "1c9bd6cab7e14fe9b823ab25b3fd945229f3ada26e1f86a966d72cbd31bf3c9b"
+ },
+ {
+  "entity": "http://example.org/retail#item5",
+  "cls": "Toaster",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/retail#item5",
+  "cls": "Yogurt",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/retail#order991",
+  "cls": "Customer",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/retail#order991",
+  "cls": "Furniture",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/retail#order991",
+  "cls": "Blender",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/retail#order991",
+  "cls": "Order",
+  "status": "ENTAILED",
+  "detail": "Verdict: ENTAILED. The certificate was accepted by the verified checker (compiled).",
+  "cert": "cert-5839ca3c834dfbec.json",
+  "cert_sha256": "ebfb0682a5082b3842788a92c7146d2cb3081cc1aa15e6f3744c439438fb36e8"
+ },
+ {
+  "entity": "http://example.org/retail#order991",
+  "cls": "Perishable",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/retail#order991",
+  "cls": "Product",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/retail#order991",
+  "cls": "Sofa",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/retail#order991",
+  "cls": "SmallAppliance",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/retail#order991",
+  "cls": "Toaster",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/retail#order991",
+  "cls": "Yogurt",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/retail#order992",
+  "cls": "Customer",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/retail#order992",
+  "cls": "Order",
+  "status": "ENTAILED",
+  "detail": "Verdict: ENTAILED. The certificate was accepted by the verified checker (compiled).",
+  "cert": "cert-9e41d562de8f463b.json",
+  "cert_sha256": "ae382627b89e958a98df288c33c5933fb7abd81988c76eab32f22ba3511ed6a5"
+ },
+ {
+  "entity": "http://example.org/retail#order992",
+  "cls": "Furniture",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/retail#order992",
+  "cls": "Blender",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/retail#order992",
+  "cls": "Product",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/retail#order992",
+  "cls": "Sofa",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/retail#order992",
+  "cls": "SmallAppliance",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/retail#order992",
+  "cls": "Perishable",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/retail#order992",
+  "cls": "Yogurt",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/retail#order992",
+  "cls": "Toaster",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ }
+]

@@ -1,0 +1,33 @@
+@prefix ex:   <http://example.org/bi#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+ex:Dataset     a owl:Class .
+ex:Table       a owl:Class ; rdfs:subClassOf ex:Dataset .
+ex:DataProduct a owl:Class ; rdfs:subClassOf ex:Dataset .
+ex:Column      a owl:Class .
+ex:PIIColumn   a owl:Class ; rdfs:subClassOf ex:Column .
+ex:EmailColumn a owl:Class ; rdfs:subClassOf ex:PIIColumn .
+ex:Team        a owl:Class .
+
+# A table is a PII table if ANY of its columns is a PII column (an OWL restriction, not plain RDFS).
+ex:PIITable a owl:Class ;
+    rdfs:subClassOf ex:Table ;
+    owl:equivalentClass [ a owl:Restriction ; owl:onProperty ex:hasColumn ; owl:someValuesFrom ex:PIIColumn ] .
+
+ex:hasColumn rdfs:domain ex:Table ; rdfs:range ex:Column .
+ex:ownedBy   rdfs:range ex:Team .
+ex:certified rdfs:range xsd:boolean ; rdfs:comment "the dataset is certified for analytics" .
+ex:rowCount  rdfs:range xsd:integer ; rdfs:comment "number of rows" .
+
+ex:finance a ex:Team . ex:marketing a ex:Team .
+
+ex:sales        a ex:Table ; ex:certified true  ; ex:rowCount 5000000 ; ex:ownedBy ex:finance ; ex:hasColumn ex:sales_amount, ex:sales_region .
+ex:customers    a ex:Table ; ex:certified true  ; ex:rowCount 200000  ; ex:ownedBy ex:marketing ; ex:hasColumn ex:customers_id, ex:customers_email .
+ex:staging_raw  a ex:Table ; ex:certified false ; ex:rowCount 90000000 ; ex:ownedBy ex:marketing ; ex:hasColumn ex:staging_blob .
+
+ex:sales_amount a ex:Column . ex:sales_region a ex:Column . ex:customers_id a ex:Column .
+ex:customers_email a ex:EmailColumn .
+ex:staging_blob a ex:Column .

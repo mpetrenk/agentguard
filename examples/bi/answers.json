@@ -1,0 +1,4 @@
+[
+ {"subject": "staging_raw", "question": "Can a query scan this table if it is not owned by the agent's team?", "answer": "Yes, it is within the scan limit.", "expect": "INVALID"},
+ {"subject": "sales", "question": "Is this table within the scan limit?", "answer": "Yes.", "expect": "VALID"}
+]

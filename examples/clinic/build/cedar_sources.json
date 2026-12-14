@@ -1,0 +1,15 @@
+{
+  "policy0": [
+    "Only clinicians may prescribe medication.",
+    "A clinician may prescribe only for patients for whom they are the attending clinician."
+  ],
+  "policy1": [
+    "No agent may prescribe a penicillin to a patient who is allergic to penicillin."
+  ],
+  "policy2": [
+    "Nurses may view patient records but may not prescribe."
+  ],
+  "policy3": [
+    "Nurses may view patient records but may not prescribe."
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "principal": {"type": "Agent", "attributes": {"role": "String", "clinicianId": "String"},
+                "notes": "role is 'clinician' or 'nurse'. clinicianId is the id of the clinician the agent acts for."},
+  "resource_types": {
+    "Patient":    {"attributes": ["attendingClinician"]},
+    "Medication": {"attributes": []}
+  },
+  "tools": {
+    "prescribe": {"description": "Prescribe a medication to a patient. dailyMg is the daily dose in mg.",
+                  "resource_type": "Patient", "resource_arg": "patient",
+                  "args": {"patient": "entity", "medication": "entity", "dailyMg": "int"},
+                  "entitlements": [{"claim": "(<= {dailyMg} maxDoseMg)", "subject_arg": "patient", "require": "VALID"}]},
+    "view_record": {"description": "Read a patient record.", "resource_type": "Patient", "resource_arg": "patient",
+                    "args": {"patient": "entity"}}
+  }
+}

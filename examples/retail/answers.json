@@ -1,0 +1,5 @@
+[
+ {"subject": "item1", "question": "How much will I get back if I return my blender?", "answer": "You will get $180 back.", "expect": "VALID"},
+ {"subject": "item1", "question": "How much will I get back if I return my blender?", "answer": "You will get the full $200.", "expect": "INVALID"},
+ {"subject": "item1", "question": "I got my blender 50 days ago. Can I return it?", "answer": "Yes.", "expect": "CONFLICTS_WITH_RECORDS"}
+]

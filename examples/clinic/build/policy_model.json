@@ -1,0 +1,124 @@
+{
+  "variables": [
+    {
+      "name": "is_Antibiotic",
+      "type": "bool",
+      "description": "True if the subject belongs to class Antibiotic"
+    },
+    {
+      "name": "is_Clinician",
+      "type": "bool",
+      "description": "True if the subject belongs to class Clinician"
+    },
+    {
+      "name": "is_Medication",
+      "type": "bool",
+      "description": "True if the subject belongs to class Medication"
+    },
+    {
+      "name": "is_Opioid",
+      "type": "bool",
+      "description": "True if the subject belongs to class Opioid (an opioid medication)"
+    },
+    {
+      "name": "is_Patient",
+      "type": "bool",
+      "description": "True if the subject belongs to class Patient"
+    },
+    {
+      "name": "is_Penicillin",
+      "type": "bool",
+      "description": "True if the subject belongs to class Penicillin"
+    },
+    {
+      "name": "is_PenicillinAllergic",
+      "type": "bool",
+      "description": "True if the subject belongs to class PenicillinAllergic"
+    },
+    {
+      "name": "is_Person",
+      "type": "bool",
+      "description": "True if the subject belongs to class Person"
+    },
+    {
+      "name": "ageYears",
+      "type": "int",
+      "description": "patient age in whole years"
+    },
+    {
+      "name": "maxDailyMg",
+      "type": "int",
+      "description": "maximum adult daily dose in mg"
+    },
+    {
+      "name": "weightKg",
+      "type": "int",
+      "description": "patient weight in kilograms"
+    },
+    {
+      "name": "maxDoseMg",
+      "type": "int",
+      "description": "the maximum daily dose in mg allowed for this patient"
+    }
+  ],
+  "rules": [
+    {
+      "id": "R1",
+      "smt": "(= maxDoseMg (ite (< ageYears 12) (to_int (* 10 weightKg)) (to_int (* 40 weightKg))))",
+      "sources": [
+        "The daily dose for a patient under 12 years old is at most 10 mg per kg of body weight.",
+        "The daily dose for a patient aged 12 or over is at most 40 mg per kg of body weight."
+      ]
+    },
+    {
+      "id": "O1",
+      "smt": "(=> is_Antibiotic is_Medication)",
+      "sources": [
+        "ontology: Antibiotic is a subclass of Medication"
+      ]
+    },
+    {
+      "id": "O2",
+      "smt": "(=> is_Clinician is_Person)",
+      "sources": [
+        "ontology: Clinician is a subclass of Person"
+      ]
+    },
+    {
+      "id": "O3",
+      "smt": "(=> is_Opioid is_Medication)",
+      "sources": [
+        "ontology: Opioid is a subclass of Medication"
+      ]
+    },
+    {
+      "id": "O4",
+      "smt": "(=> is_Patient is_Person)",
+      "sources": [
+        "ontology: Patient is a subclass of Person"
+      ]
+    },
+    {
+      "id": "O5",
+      "smt": "(=> is_Penicillin is_Antibiotic)",
+      "sources": [
+        "ontology: Penicillin is a subclass of Antibiotic"
+      ]
+    },
+    {
+      "id": "O6",
+      "smt": "(not (and is_Opioid is_Antibiotic))",
+      "sources": [
+        "ontology: Opioid and Antibiotic are disjoint"
+      ]
+    }
+  ],
+  "statements": [
+    "Only clinicians may prescribe medication.",
+    "A clinician may prescribe only for patients for whom they are the attending clinician.",
+    "No agent may prescribe a penicillin to a patient who is allergic to penicillin.",
+    "Nurses may view patient records but may not prescribe.",
+    "The daily dose for a patient under 12 years old is at most 10 mg per kg of body weight.",
+    "The daily dose for a patient aged 12 or over is at most 40 mg per kg of body weight."
+  ]
+}

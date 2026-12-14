@@ -1,0 +1,14 @@
+agentguard
+Copyright 2026 Max Petrenko
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This software uses, but does not bundle, the following third-party projects,
+each under its own license:
+  - LeanRDF (rdf-lean), https://github.com/Volland/rdf-lean  - MIT or Apache-2.0
+  - Cedar / cedarpy                                           - Apache-2.0
+  - Z3 (z3-solver)                                            - MIT
+  - rdflib                                                    - BSD-3-Clause
+  - openai (Python SDK)                                       - Apache-2.0
+  - FastAPI                                                   - MIT
+  - uvicorn                                                   - BSD-3-Clause

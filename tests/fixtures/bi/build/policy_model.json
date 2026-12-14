@@ -1,0 +1,116 @@
+{
+  "variables": [
+    {
+      "name": "is_Column",
+      "type": "bool",
+      "description": "True if the subject belongs to class Column"
+    },
+    {
+      "name": "is_DataProduct",
+      "type": "bool",
+      "description": "True if the subject belongs to class DataProduct"
+    },
+    {
+      "name": "is_Dataset",
+      "type": "bool",
+      "description": "True if the subject belongs to class Dataset"
+    },
+    {
+      "name": "is_EmailColumn",
+      "type": "bool",
+      "description": "True if the subject belongs to class EmailColumn"
+    },
+    {
+      "name": "is_PIIColumn",
+      "type": "bool",
+      "description": "True if the subject belongs to class PIIColumn"
+    },
+    {
+      "name": "is_PIITable",
+      "type": "bool",
+      "description": "True if the subject belongs to class PIITable"
+    },
+    {
+      "name": "is_Table",
+      "type": "bool",
+      "description": "True if the subject belongs to class Table"
+    },
+    {
+      "name": "is_Team",
+      "type": "bool",
+      "description": "True if the subject belongs to class Team"
+    },
+    {
+      "name": "certified",
+      "type": "bool",
+      "description": "the dataset is certified for analytics"
+    },
+    {
+      "name": "rowCount",
+      "type": "int",
+      "description": "number of rows"
+    },
+    {
+      "name": "withinScanLimit",
+      "type": "bool",
+      "description": "true if the table's row count is allowed for one query"
+    },
+    {
+      "name": "tableOwnedByAgentTeam",
+      "type": "bool",
+      "description": "True if the table is owned by the agent's team."
+    }
+  ],
+  "rules": [
+    {
+      "id": "R1",
+      "smt": "(= withinScanLimit (or (<= rowCount 10000000) tableOwnedByAgentTeam))",
+      "sources": [
+        "A query may scan at most 10000000 rows per table unless the table is owned by the agent's team."
+      ]
+    },
+    {
+      "id": "O1",
+      "smt": "(=> is_DataProduct is_Dataset)",
+      "sources": [
+        "ontology: DataProduct is a subclass of Dataset"
+      ]
+    },
+    {
+      "id": "O2",
+      "smt": "(=> is_EmailColumn is_PIIColumn)",
+      "sources": [
+        "ontology: EmailColumn is a subclass of PIIColumn"
+      ]
+    },
+    {
+      "id": "O3",
+      "smt": "(=> is_PIIColumn is_Column)",
+      "sources": [
+        "ontology: PIIColumn is a subclass of Column"
+      ]
+    },
+    {
+      "id": "O4",
+      "smt": "(=> is_PIITable is_Table)",
+      "sources": [
+        "ontology: PIITable is a subclass of Table"
+      ]
+    },
+    {
+      "id": "O5",
+      "smt": "(=> is_Table is_Dataset)",
+      "sources": [
+        "ontology: Table is a subclass of Dataset"
+      ]
+    }
+  ],
+  "statements": [
+    "Analysts may run queries on certified tables.",
+    "Analysts may not run queries on tables that contain personally identifiable information.",
+    "Analysts may not run queries on tables that are not certified.",
+    "Data engineers may run queries on any table owned by their own team.",
+    "No agent may drop a table.",
+    "A query may scan at most 10000000 rows per table unless the table is owned by the agent's team."
+  ]
+}

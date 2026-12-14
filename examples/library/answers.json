@@ -1,0 +1,5 @@
+[
+ {"subject": "s1", "question": "How long can this member keep a book?", "answer": "Up to 30 days.", "expect": "INVALID"},
+ {"subject": "f1", "question": "How long can this member keep a book?", "answer": "Up to 60 days.", "expect": "VALID"},
+ {"subject": "s1", "question": "How long can this member keep a book?", "answer": "Up to 14 days.", "expect": "VALID"}
+]

@@ -1,0 +1,7 @@
+Agent Authority Policy
+
+1. Support agents may issue refunds of up to 100 dollars.
+2. Managers may issue refunds of any amount.
+3. An agent may act on a product only if it was purchased by the customer of the current session.
+4. Agents may look up any product purchased by the customer of the current session.
+5. No agent may delete a customer account.

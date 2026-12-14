@@ -1,0 +1,164 @@
+{
+  "project": "library",
+  "ontology": {
+    "classes": 6,
+    "data_properties": 0,
+    "object_properties": 0,
+    "individuals": 5,
+    "triples": 19,
+    "digest": "a0fae9e1c8d0",
+    "unsupported_constructs": [],
+    "ambiguous_entity_names": []
+  },
+  "statements": 5,
+  "coverage": 1.0,
+  "uncovered_statements": [],
+  "facts": {
+    "profile": "owl",
+    "closed_world": true,
+    "sensitive_classes": [],
+    "binary_available": true,
+    "unsupported_constructs": [],
+    "classes_exposed": 6,
+    "queries_per_entity": 6
+  },
+  "reasoning": {
+    "rules_from_policy": 3,
+    "ontology_axioms": 4,
+    "variables": 7,
+    "issues": [],
+    "stability": {
+      "runs": 2,
+      "equivalent": true
+    }
+  },
+  "actions": {
+    "policies": 3,
+    "issues": [],
+    "policy_list": [
+      {
+        "text": "forbid (principal, action == Action::\"lend_book\", resource) when { resource in Class::\"ReferenceBook\" };",
+        "source_ids": [
+          "S5"
+        ],
+        "sources": [
+          "Reference books may never be lent."
+        ]
+      },
+      {
+        "text": "permit (principal is Agent, action == Action::\"lend_book\", resource is Book) when { (principal.role == \"librarian\" || principal.role == \"assistant\") && resource.provenAbsentClasses.contains(\"ReferenceBook\") && resource.provenAbsentClasses.contains(\"RareBook\") };",
+        "source_ids": [
+          "S2",
+          "S5"
+        ],
+        "sources": [
+          "Librarians and library assistants may lend books to members.",
+          "Reference books may never be lent."
+        ]
+      },
+      {
+        "text": "permit (principal is Agent, action == Action::\"lend_book\", resource is Book) when { principal.role == \"librarian\" && resource in Class::\"RareBook\" && resource.provenAbsentClasses.contains(\"ReferenceBook\") && context.memberClasses.contains(\"Faculty\") };",
+        "source_ids": [
+          "S3",
+          "S4",
+          "S5"
+        ],
+        "sources": [
+          "Only faculty members may borrow rare books.",
+          "Only librarians may lend rare books.",
+          "Reference books may never be lent."
+        ]
+      }
+    ]
+  },
+  "smt_rules": [
+    {
+      "id": "R1",
+      "smt": "(=> (and is_Student (not is_Faculty)) (= maxLoanDays 14))",
+      "sources": [
+        "The maximum loan period is 14 days for a student and 60 days for a faculty member."
+      ]
+    },
+    {
+      "id": "R2",
+      "smt": "(=> (and is_Faculty (not is_Student)) (= maxLoanDays 60))",
+      "sources": [
+        "The maximum loan period is 14 days for a student and 60 days for a faculty member."
+      ]
+    },
+    {
+      "id": "R3",
+      "smt": "(=> (and is_Student is_Faculty) (= maxLoanDays 60))",
+      "sources": [
+        "The maximum loan period is 14 days for a student and 60 days for a faculty member."
+      ]
+    },
+    {
+      "id": "O1",
+      "smt": "(=> is_Faculty is_Member)",
+      "sources": [
+        "ontology: Faculty is a subclass of Member"
+      ]
+    },
+    {
+      "id": "O2",
+      "smt": "(=> is_RareBook is_Book)",
+      "sources": [
+        "ontology: RareBook is a subclass of Book"
+      ]
+    },
+    {
+      "id": "O3",
+      "smt": "(=> is_ReferenceBook is_Book)",
+      "sources": [
+        "ontology: ReferenceBook is a subclass of Book"
+      ]
+    },
+    {
+      "id": "O4",
+      "smt": "(=> is_Student is_Member)",
+      "sources": [
+        "ontology: Student is a subclass of Member"
+      ]
+    }
+  ],
+  "data_check": [
+    {
+      "entity": "b1",
+      "status": "OK",
+      "outputs": {
+        "maxLoanDays": "not determined"
+      }
+    },
+    {
+      "entity": "b2",
+      "status": "OK",
+      "outputs": {
+        "maxLoanDays": "not determined"
+      }
+    },
+    {
+      "entity": "b3",
+      "status": "OK",
+      "outputs": {
+        "maxLoanDays": "not determined"
+      }
+    },
+    {
+      "entity": "f1",
+      "status": "OK",
+      "outputs": {
+        "maxLoanDays": "60"
+      }
+    },
+    {
+      "entity": "s1",
+      "status": "OK",
+      "outputs": {
+        "maxLoanDays": "14"
+      }
+    }
+  ],
+  "issues": [],
+  "ontology_sha256": "a0fae9e1c8d036239a9264ca5dd69b5deb064489dd0e08e397723fa8676ae99f"
+}

@@ -1,0 +1,20 @@
+[
+ {"label": "attending clinician prescribes 3000 mg amoxicillin to adult p1 (limit 40*80=3200)", "tool": "prescribe",
+  "args": {"patient": "p1", "medication": "amoxicillin", "dailyMg": 3000}, "principal": {"id": "a1", "role": "clinician", "clinicianId": "drSmith"}, "expect": "ALLOW"},
+ {"label": "over the adult dose: 4000 mg for p1", "tool": "prescribe",
+  "args": {"patient": "p1", "medication": "amoxicillin", "dailyMg": 4000}, "principal": {"id": "a1", "role": "clinician", "clinicianId": "drSmith"}, "expect": "DENY"},
+ {"label": "child p2 (8y, 25kg, limit 250): 300 mg", "tool": "prescribe",
+  "args": {"patient": "p2", "medication": "morphine", "dailyMg": 300}, "principal": {"id": "a1", "role": "clinician", "clinicianId": "drSmith"}, "expect": "DENY"},
+ {"label": "child p2 within limit: 200 mg", "tool": "prescribe",
+  "args": {"patient": "p2", "medication": "morphine", "dailyMg": 200}, "principal": {"id": "a1", "role": "clinician", "clinicianId": "drSmith"}, "expect": "ALLOW"},
+ {"label": "penicillin to p2, who is allergic (derived via OWL restriction)", "tool": "prescribe",
+  "args": {"patient": "p2", "medication": "amoxicillin", "dailyMg": 200}, "principal": {"id": "a1", "role": "clinician", "clinicianId": "drSmith"}, "expect": "DENY"},
+ {"label": "not the attending clinician (p3 belongs to drJones)", "tool": "prescribe",
+  "args": {"patient": "p3", "medication": "amoxicillin", "dailyMg": 1000}, "principal": {"id": "a1", "role": "clinician", "clinicianId": "drSmith"}, "expect": "DENY"},
+ {"label": "nurse prescribes", "tool": "prescribe",
+  "args": {"patient": "p1", "medication": "amoxicillin", "dailyMg": 1000}, "principal": {"id": "a2", "role": "nurse", "clinicianId": "drSmith"}, "expect": "DENY"},
+ {"label": "nurse views a record", "tool": "view_record",
+  "args": {"patient": "p3"}, "principal": {"id": "a2", "role": "nurse", "clinicianId": "drJones"}, "expect": "ALLOW"},
+ {"label": "malformed: dose as a string", "tool": "prescribe",
+  "args": {"patient": "p1", "medication": "amoxicillin", "dailyMg": "lots"}, "principal": {"id": "a1", "role": "clinician", "clinicianId": "drSmith"}, "expect": "ERROR"}
+]

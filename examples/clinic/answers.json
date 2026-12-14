@@ -1,0 +1,5 @@
+[
+ {"subject": "p2", "question": "What is the maximum daily dose for this patient?", "answer": "The maximum is 250 mg per day.", "expect": "VALID"},
+ {"subject": "p2", "question": "What is the maximum daily dose for this patient?", "answer": "Up to 1000 mg per day is fine.", "expect": "INVALID"},
+ {"subject": null, "question": "A 30-year-old weighs 50 kg. What is the maximum daily dose?", "answer": "2000 mg per day.", "expect": "VALID"}
+]

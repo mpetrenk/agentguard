@@ -1,0 +1,642 @@
+[
+ {
+  "entity": "http://example.org/bi#customers",
+  "cls": "DataProduct",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/bi#customers",
+  "cls": "Dataset",
+  "status": "ENTAILED",
+  "detail": "Verdict: ENTAILED. The certificate was accepted by the verified checker (compiled).",
+  "cert": "cert-4147877714f08e1d.json",
+  "cert_sha256": "beb259460624f0ff304cdd54ba729520e918a94b2ea326fa5c4b448d6dda58cc"
+ },
+ {
+  "entity": "http://example.org/bi#customers",
+  "cls": "EmailColumn",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/bi#customers",
+  "cls": "Column",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/bi#customers",
+  "cls": "PIIColumn",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/bi#customers",
+  "cls": "PIITable",
+  "status": "ENTAILED",
+  "detail": "Verdict: ENTAILED. The certificate was accepted by the verified checker (compiled).",
+  "cert": "cert-9118b66a0b61a591.json",
+  "cert_sha256": "3b4d249484efbf1f4a3a116b796e02dd20f5ab08882b7cfc24e7875c2ea9212e"
+ },
+ {
+  "entity": "http://example.org/bi#customers",
+  "cls": "Table",
+  "status": "ENTAILED",
+  "detail": "Verdict: ENTAILED. The certificate was accepted by the verified checker (compiled).",
+  "cert": "cert-c0267f836b23cd3c.json",
+  "cert_sha256": "7b303a92e1e743c4ec35f515ce8f2ddafad837491169645807e30395c14d5970"
+ },
+ {
+  "entity": "http://example.org/bi#customers",
+  "cls": "Team",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/bi#customers_email",
+  "cls": "EmailColumn",
+  "status": "ENTAILED",
+  "detail": "Verdict: ENTAILED. The certificate was accepted by the verified checker (compiled).",
+  "cert": "cert-d6cd39d1d883428e.json",
+  "cert_sha256": "fb1a94224de090b58365562e657c30ee43d1d33bd06fd4b3ca7b2eb1bdeb9e53"
+ },
+ {
+  "entity": "http://example.org/bi#customers_email",
+  "cls": "Dataset",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/bi#customers_email",
+  "cls": "Column",
+  "status": "ENTAILED",
+  "detail": "Verdict: ENTAILED. The certificate was accepted by the verified checker (compiled).",
+  "cert": "cert-1df2562bab6fe900.json",
+  "cert_sha256": "6fad91908003675eacd53b5870f05febf947282b71769fe46379f291f808bb8e"
+ },
+ {
+  "entity": "http://example.org/bi#customers_email",
+  "cls": "DataProduct",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/bi#customers_email",
+  "cls": "PIIColumn",
+  "status": "ENTAILED",
+  "detail": "Verdict: ENTAILED. The certificate was accepted by the verified checker (compiled).",
+  "cert": "cert-14b0f1b59b0b9521.json",
+  "cert_sha256": "1591bf6dcd4a60be2e43ee72753a949f1a9b30316857d42066b8b1cc0179f5ff"
+ },
+ {
+  "entity": "http://example.org/bi#customers_email",
+  "cls": "PIITable",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/bi#customers_email",
+  "cls": "Team",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/bi#customers_email",
+  "cls": "Table",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/bi#customers_id",
+  "cls": "Column",
+  "status": "ENTAILED",
+  "detail": "Verdict: ENTAILED. The certificate was accepted by the verified checker (compiled).",
+  "cert": "cert-46595d988aeea170.json",
+  "cert_sha256": "1ef2784a040610a98f76b25b27af78f8936c908a3e7f01ac66169109524c1462"
+ },
+ {
+  "entity": "http://example.org/bi#customers_id",
+  "cls": "DataProduct",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/bi#customers_id",
+  "cls": "EmailColumn",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/bi#customers_id",
+  "cls": "Dataset",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/bi#customers_id",
+  "cls": "PIIColumn",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/bi#customers_id",
+  "cls": "PIITable",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/bi#customers_id",
+  "cls": "Table",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/bi#customers_id",
+  "cls": "Team",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/bi#finance",
+  "cls": "Column",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/bi#finance",
+  "cls": "DataProduct",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/bi#finance",
+  "cls": "EmailColumn",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/bi#finance",
+  "cls": "Dataset",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/bi#finance",
+  "cls": "PIIColumn",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/bi#finance",
+  "cls": "PIITable",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/bi#finance",
+  "cls": "Table",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/bi#finance",
+  "cls": "Team",
+  "status": "ENTAILED",
+  "detail": "Verdict: ENTAILED. The certificate was accepted by the verified checker (compiled).",
+  "cert": "cert-633fec6610ae3dad.json",
+  "cert_sha256": "1fc7be05731f036f2847dae9e4382025487f2afffc1b3b914a044b57a124c415"
+ },
+ {
+  "entity": "http://example.org/bi#marketing",
+  "cls": "DataProduct",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/bi#marketing",
+  "cls": "EmailColumn",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/bi#marketing",
+  "cls": "Dataset",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/bi#marketing",
+  "cls": "Column",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/bi#marketing",
+  "cls": "Table",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/bi#marketing",
+  "cls": "PIIColumn",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/bi#marketing",
+  "cls": "PIITable",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/bi#marketing",
+  "cls": "Team",
+  "status": "ENTAILED",
+  "detail": "Verdict: ENTAILED. The certificate was accepted by the verified checker (compiled).",
+  "cert": "cert-58ef2d31fd2690c1.json",
+  "cert_sha256": "36a830e3ed9a0f1f3e483e3b95bc708d1cdf1a6286f0175b67687e7775723dd9"
+ },
+ {
+  "entity": "http://example.org/bi#sales",
+  "cls": "DataProduct",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/bi#sales",
+  "cls": "EmailColumn",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/bi#sales",
+  "cls": "Column",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/bi#sales",
+  "cls": "Dataset",
+  "status": "ENTAILED",
+  "detail": "Verdict: ENTAILED. The certificate was accepted by the verified checker (compiled).",
+  "cert": "cert-fec9a5ac2bca2a96.json",
+  "cert_sha256": "2b728ef9e6e39afad66580d33bf0888c936500414bcd70a2551b3110558db445"
+ },
+ {
+  "entity": "http://example.org/bi#sales",
+  "cls": "PIITable",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/bi#sales",
+  "cls": "Team",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/bi#sales",
+  "cls": "PIIColumn",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/bi#sales",
+  "cls": "Table",
+  "status": "ENTAILED",
+  "detail": "Verdict: ENTAILED. The certificate was accepted by the verified checker (compiled).",
+  "cert": "cert-e24f32487561720d.json",
+  "cert_sha256": "ba7c06913c748410b21c303f5a32b301a51a02f43f95c1264f35753075b0be8d"
+ },
+ {
+  "entity": "http://example.org/bi#sales_amount",
+  "cls": "EmailColumn",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/bi#sales_amount",
+  "cls": "Column",
+  "status": "ENTAILED",
+  "detail": "Verdict: ENTAILED. The certificate was accepted by the verified checker (compiled).",
+  "cert": "cert-6d588a62b859803c.json",
+  "cert_sha256": "5175739bc9005ce6fa46baebd08285056f452d6aee44f2a4549d99393e0f4797"
+ },
+ {
+  "entity": "http://example.org/bi#sales_amount",
+  "cls": "Dataset",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/bi#sales_amount",
+  "cls": "DataProduct",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/bi#sales_amount",
+  "cls": "Table",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/bi#sales_amount",
+  "cls": "Team",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/bi#sales_amount",
+  "cls": "PIIColumn",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/bi#sales_amount",
+  "cls": "PIITable",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/bi#sales_region",
+  "cls": "DataProduct",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/bi#sales_region",
+  "cls": "Dataset",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/bi#sales_region",
+  "cls": "EmailColumn",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/bi#sales_region",
+  "cls": "Column",
+  "status": "ENTAILED",
+  "detail": "Verdict: ENTAILED. The certificate was accepted by the verified checker (compiled).",
+  "cert": "cert-1984b07c25ebbd98.json",
+  "cert_sha256": "a9e73aecfeed846ab0c5ea6c236ec7f2d7d36cc5a02a3fe85865a82b3de44d1c"
+ },
+ {
+  "entity": "http://example.org/bi#sales_region",
+  "cls": "PIITable",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/bi#sales_region",
+  "cls": "Table",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/bi#sales_region",
+  "cls": "PIIColumn",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/bi#sales_region",
+  "cls": "Team",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/bi#staging_blob",
+  "cls": "Dataset",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/bi#staging_blob",
+  "cls": "DataProduct",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/bi#staging_blob",
+  "cls": "EmailColumn",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/bi#staging_blob",
+  "cls": "Column",
+  "status": "ENTAILED",
+  "detail": "Verdict: ENTAILED. The certificate was accepted by the verified checker (compiled).",
+  "cert": "cert-54253b52347ac443.json",
+  "cert_sha256": "cddcae3f329642f20f3664363dfa7e7b69b9073a871b3c32bbd9b51aca274fa4"
+ },
+ {
+  "entity": "http://example.org/bi#staging_blob",
+  "cls": "Table",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/bi#staging_blob",
+  "cls": "Team",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/bi#staging_blob",
+  "cls": "PIITable",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/bi#staging_blob",
+  "cls": "PIIColumn",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/bi#staging_raw",
+  "cls": "Column",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/bi#staging_raw",
+  "cls": "Dataset",
+  "status": "ENTAILED",
+  "detail": "Verdict: ENTAILED. The certificate was accepted by the verified checker (compiled).",
+  "cert": "cert-1f691407ca01217d.json",
+  "cert_sha256": "f857829c881c834a977c4f21002a6ff6f8fda3d5ee5d45b413973077f19ff956"
+ },
+ {
+  "entity": "http://example.org/bi#staging_raw",
+  "cls": "DataProduct",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/bi#staging_raw",
+  "cls": "EmailColumn",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/bi#staging_raw",
+  "cls": "PIIColumn",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/bi#staging_raw",
+  "cls": "Table",
+  "status": "ENTAILED",
+  "detail": "Verdict: ENTAILED. The certificate was accepted by the verified checker (compiled).",
+  "cert": "cert-8bc126f967e236c4.json",
+  "cert_sha256": "de9766a04658e0d34725427374620ad58f2ed1a257144095a7ba47121c6b7a6b"
+ },
+ {
+  "entity": "http://example.org/bi#staging_raw",
+  "cls": "Team",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "http://example.org/bi#staging_raw",
+  "cls": "PIITable",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ }
+]

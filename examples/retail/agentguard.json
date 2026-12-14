@@ -1,0 +1,12 @@
+{
+  "name": "retail-returns",
+  "facts": {"profile": "owl", "closed_world": true},
+  "reasoning": {
+    "outputs": [
+      {"name": "canReturn", "type": "bool", "description": "true if the item may be returned under the policy"},
+      {"name": "restockingFee", "type": "real", "description": "restocking fee in dollars for a return"},
+      {"name": "refundAmount", "type": "real", "description": "refund in dollars for a return"}
+    ],
+    "domain_context": "A retail store's returns and refunds."
+  }
+}

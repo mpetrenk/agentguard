@@ -1,0 +1,10 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+dist/
+build/audit.jsonl
+**/build/audit.jsonl
+*.egg-info/
+.DS_Store

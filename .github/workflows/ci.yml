@@ -1,0 +1,39 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+
+      - name: Install the Lean toolchain manager
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Cache the LeanRDF build
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.local/share/agentguard
+            ~/.elan
+          key: leanrdf-${{ runner.os }}-${{ hashFiles('agentguard/setup_leanrdf.py') }}
+
+      - name: Install agentguard
+        run: pip install -e ".[dev]"
+
+      - name: Build LeanRDF
+        run: agentguard setup leanrdf
+
+      - name: Tests
+        run: pytest -q

@@ -1,0 +1,38 @@
+@prefix ex:   <http://example.org/retail#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# --- Classes ---
+ex:Product        a rdfs:Class ; rdfs:comment "Anything sold" .
+ex:SmallAppliance a rdfs:Class ; rdfs:subClassOf ex:Product ; rdfs:comment "a small appliance" .
+ex:Blender        a rdfs:Class ; rdfs:subClassOf ex:SmallAppliance .
+ex:Toaster        a rdfs:Class ; rdfs:subClassOf ex:SmallAppliance .
+ex:Furniture      a rdfs:Class ; rdfs:subClassOf ex:Product ; rdfs:comment "furniture" .
+ex:Sofa           a rdfs:Class ; rdfs:subClassOf ex:Furniture .
+ex:Perishable     a rdfs:Class ; rdfs:subClassOf ex:Product ; rdfs:comment "a perishable product" .
+ex:Yogurt         a rdfs:Class ; rdfs:subClassOf ex:Perishable .
+ex:Order          a rdfs:Class .
+ex:Customer       a rdfs:Class .
+
+# --- Properties ---
+ex:contains   rdfs:domain ex:Order ; rdfs:range ex:Product .
+ex:purchasedBy rdfs:domain ex:Product ; rdfs:range ex:Customer .
+ex:price      rdfs:range xsd:decimal ; rdfs:comment "item price in dollars" .
+ex:daysSinceDelivery rdfs:range xsd:integer ; rdfs:comment "whole days since the item was delivered" .
+ex:opened     rdfs:range xsd:boolean ; rdfs:comment "the item has been opened" .
+ex:defective  rdfs:range xsd:boolean ; rdfs:comment "the item is defective" .
+
+# --- Data ---
+ex:cust1 a ex:Customer .
+ex:cust2 a ex:Customer .
+
+ex:item1 a ex:Blender ; ex:price 200.0 ; ex:daysSinceDelivery 20 ; ex:opened false ; ex:defective false ; ex:purchasedBy ex:cust1 .
+ex:item2 a ex:Sofa    ; ex:price 800.0 ; ex:daysSinceDelivery 40 ; ex:opened true  ; ex:defective false ; ex:purchasedBy ex:cust1 .
+ex:item3 a ex:Toaster ; ex:price 50.0  ; ex:daysSinceDelivery 5  ; ex:opened true  ; ex:defective true  ; ex:purchasedBy ex:cust2 .
+ex:item4 a ex:Yogurt  ; ex:price 5.0   ; ex:daysSinceDelivery 2  ; ex:opened false ; ex:defective false ; ex:purchasedBy ex:cust2 .
+# item5 has no rdf:type: it is a Product only because an order contains it (RDFS range inference).
+ex:item5 ex:price 30.0 ; ex:daysSinceDelivery 3 ; ex:opened false ; ex:defective false ; ex:purchasedBy ex:cust2 .
+
+ex:order991 ex:contains ex:item1, ex:item2 .
+ex:order992 ex:contains ex:item3, ex:item4, ex:item5 .

@@ -1,0 +1,19 @@
+<https://library.example/ns#Book> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://library.example/ns#Faculty> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://library.example/ns#Faculty> <http://www.w3.org/2000/01/rdf-schema#comment> "a faculty member" .
+<https://library.example/ns#Faculty> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://library.example/ns#Member> .
+<https://library.example/ns#Member> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://library.example/ns#RareBook> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://library.example/ns#RareBook> <http://www.w3.org/2000/01/rdf-schema#comment> "a rare book" .
+<https://library.example/ns#RareBook> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://library.example/ns#Book> .
+<https://library.example/ns#ReferenceBook> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://library.example/ns#ReferenceBook> <http://www.w3.org/2000/01/rdf-schema#comment> "a reference book" .
+<https://library.example/ns#ReferenceBook> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://library.example/ns#Book> .
+<https://library.example/ns#Student> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://library.example/ns#Student> <http://www.w3.org/2000/01/rdf-schema#comment> "a student member" .
+<https://library.example/ns#Student> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://library.example/ns#Member> .
+<https://library.example/ns#b1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://library.example/ns#Book> .
+<https://library.example/ns#b2> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://library.example/ns#RareBook> .
+<https://library.example/ns#b3> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://library.example/ns#ReferenceBook> .
+<https://library.example/ns#f1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://library.example/ns#Faculty> .
+<https://library.example/ns#s1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://library.example/ns#Student> .

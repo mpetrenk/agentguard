@@ -1,0 +1,20 @@
+@prefix l:    <https://library.example/ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+
+# Synthetic data for the agentguard end-to-end demo.
+
+# --- What kinds of things exist
+l:Book          a owl:Class .
+l:RareBook      a owl:Class ; rdfs:subClassOf l:Book ; rdfs:comment "a rare book" .
+l:ReferenceBook a owl:Class ; rdfs:subClassOf l:Book ; rdfs:comment "a reference book" .
+l:Member        a owl:Class .
+l:Student       a owl:Class ; rdfs:subClassOf l:Member ; rdfs:comment "a student member" .
+l:Faculty       a owl:Class ; rdfs:subClassOf l:Member ; rdfs:comment "a faculty member" .
+
+# --- Records
+l:b1 a l:Book .            # an ordinary book
+l:b2 a l:RareBook .
+l:b3 a l:ReferenceBook .
+l:s1 a l:Student .
+l:f1 a l:Faculty .

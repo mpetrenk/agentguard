@@ -1,0 +1,17 @@
+{
+  "principal": {"type": "Agent", "attributes": {"role": "String", "sessionCustomer": "String"},
+                "notes": "role is 'support_agent' or 'manager'. sessionCustomer is the id of the customer in the current session."},
+  "resource_types": {
+    "Item":     {"attributes": ["purchasedBy"]},
+    "Customer": {"attributes": []}
+  },
+  "tools": {
+    "issue_refund": {"description": "Refund an item. amount is a whole number of dollars.",
+                     "resource_type": "Item", "resource_arg": "item", "args": {"item": "entity", "amount": "int"},
+                     "entitlements": [{"claim": "(and canReturn (= refundAmount {amount}))", "subject_arg": "item", "require": "VALID"}]},
+    "lookup_item":  {"description": "Read an item record.", "resource_type": "Item", "resource_arg": "item",
+                     "args": {"item": "entity"}},
+    "delete_account": {"description": "Delete a customer account.", "resource_type": "Customer",
+                       "resource_arg": "customer", "args": {"customer": "entity"}}
+  }
+}

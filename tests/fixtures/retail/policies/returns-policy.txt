@@ -1,0 +1,10 @@
+Returns and Refunds Policy
+
+1. A small appliance that is unopened and not defective can be returned within 30 days of delivery.
+2. Furniture that is not defective can be returned within 60 days of delivery, whether opened or not.
+3. A perishable product can only be returned if it is defective.
+4. Any defective product can be returned within 90 days of delivery.
+5. A restocking fee of 10% of the price applies to a returned non-defective small appliance when more than 14 days have passed since delivery.
+6. A restocking fee of 15% of the price applies to returned non-defective furniture.
+7. No restocking fee applies in any other case.
+8. The refund for a returned product equals its price minus the restocking fee.

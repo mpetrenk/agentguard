@@ -1,0 +1,20 @@
+{
+  "name": "clinic-prescribing",
+  "facts": {
+    "profile": "owl",
+    "closed_world": true,
+    "sensitive_classes": [
+      "PenicillinAllergic"
+    ]
+  },
+  "reasoning": {
+    "outputs": [
+      {
+        "name": "maxDoseMg",
+        "type": "int",
+        "description": "the maximum daily dose in mg allowed for this patient"
+      }
+    ],
+    "domain_context": "Hospital medication prescribing."
+  }
+}

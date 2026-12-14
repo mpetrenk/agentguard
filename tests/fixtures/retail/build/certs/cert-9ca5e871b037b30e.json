@@ -1,0 +1,38 @@
+{"version": 2,
+ "nodes":
+ [{"rule": "fact",
+   "premises": [],
+   "id": 0,
+   "conclusion":
+   ["<http://example.org/retail#Yogurt>",
+    "<http://www.w3.org/2000/01/rdf-schema#subClassOf>",
+    "<http://example.org/retail#Perishable>"]},
+  {"rule": "fact",
+   "premises": [],
+   "id": 1,
+   "conclusion":
+   ["<http://example.org/retail#item4>",
+    "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+    "<http://example.org/retail#Yogurt>"]},
+  {"rule": "rdfs9",
+   "premises": [0, 1],
+   "id": 2,
+   "conclusion":
+   ["<http://example.org/retail#item4>",
+    "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+    "<http://example.org/retail#Perishable>"]}],
+ "mapping": [],
+ "goals": [2],
+ "envelope":
+ {"toolchain": "leanprover/lean4:v4.35.0",
+  "theorem": "Derives.owl_sound_graph",
+  "rules":
+  {"id": "owl",
+   "digest":
+   "sha256:3fb361e7e79163959132b6564f23fe56ff6a6ead724a82ac95373c2d21e682f8"},
+  "regime": "owl",
+  "query":
+  "sha256:a56a6ad8ebf148a1c435a4b7143886e6ea511ce8525ed90c28ed9e31674d8ad5",
+  "graph":
+  "sha256:47de40a2d48a76890ee2f19ceb22c52797a048a85271799cabbf9122d81a99c9",
+  "checker": "leanrdf-elpi 0.5.0"}}

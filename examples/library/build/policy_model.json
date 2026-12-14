@@ -1,0 +1,97 @@
+{
+  "variables": [
+    {
+      "name": "is_Book",
+      "type": "bool",
+      "description": "True if the subject belongs to class Book"
+    },
+    {
+      "name": "is_Faculty",
+      "type": "bool",
+      "description": "True if the subject belongs to class Faculty (a faculty member)"
+    },
+    {
+      "name": "is_Member",
+      "type": "bool",
+      "description": "True if the subject belongs to class Member"
+    },
+    {
+      "name": "is_RareBook",
+      "type": "bool",
+      "description": "True if the subject belongs to class RareBook (a rare book)"
+    },
+    {
+      "name": "is_ReferenceBook",
+      "type": "bool",
+      "description": "True if the subject belongs to class ReferenceBook (a reference book)"
+    },
+    {
+      "name": "is_Student",
+      "type": "bool",
+      "description": "True if the subject belongs to class Student (a student member)"
+    },
+    {
+      "name": "maxLoanDays",
+      "type": "int",
+      "description": "the longest loan in days this member may have"
+    }
+  ],
+  "rules": [
+    {
+      "id": "R1",
+      "smt": "(=> (and is_Student (not is_Faculty)) (= maxLoanDays 14))",
+      "sources": [
+        "The maximum loan period is 14 days for a student and 60 days for a faculty member."
+      ]
+    },
+    {
+      "id": "R2",
+      "smt": "(=> (and is_Faculty (not is_Student)) (= maxLoanDays 60))",
+      "sources": [
+        "The maximum loan period is 14 days for a student and 60 days for a faculty member."
+      ]
+    },
+    {
+      "id": "R3",
+      "smt": "(=> (and is_Student is_Faculty) (= maxLoanDays 60))",
+      "sources": [
+        "The maximum loan period is 14 days for a student and 60 days for a faculty member."
+      ]
+    },
+    {
+      "id": "O1",
+      "smt": "(=> is_Faculty is_Member)",
+      "sources": [
+        "ontology: Faculty is a subclass of Member"
+      ]
+    },
+    {
+      "id": "O2",
+      "smt": "(=> is_RareBook is_Book)",
+      "sources": [
+        "ontology: RareBook is a subclass of Book"
+      ]
+    },
+    {
+      "id": "O3",
+      "smt": "(=> is_ReferenceBook is_Book)",
+      "sources": [
+        "ontology: ReferenceBook is a subclass of Book"
+      ]
+    },
+    {
+      "id": "O4",
+      "smt": "(=> is_Student is_Member)",
+      "sources": [
+        "ontology: Student is a subclass of Member"
+      ]
+    }
+  ],
+  "statements": [
+    "The maximum loan period is 14 days for a student and 60 days for a faculty member.",
+    "Librarians and library assistants may lend books to members.",
+    "Only faculty members may borrow rare books.",
+    "Only librarians may lend rare books.",
+    "Reference books may never be lent."
+  ]
+}

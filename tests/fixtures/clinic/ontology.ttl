@@ -1,0 +1,33 @@
+@prefix h:    <https://hospital.example/ns/> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+h:Person     a owl:Class .
+h:Patient    a owl:Class ; rdfs:subClassOf h:Person .
+h:Clinician  a owl:Class ; rdfs:subClassOf h:Person .
+h:Medication a owl:Class .
+h:Opioid     a owl:Class ; rdfs:subClassOf h:Medication ; rdfs:comment "an opioid medication" .
+h:Antibiotic a owl:Class ; rdfs:subClassOf h:Medication .
+h:Penicillin a owl:Class ; rdfs:subClassOf h:Antibiotic .
+h:Opioid owl:disjointWith h:Antibiotic .
+
+# Anyone with a recorded allergy to a penicillin is a PenicillinAllergic patient (OWL restriction).
+h:PenicillinAllergic a owl:Class ;
+    owl:equivalentClass [ a owl:Restriction ; owl:onProperty h:allergicTo ; owl:someValuesFrom h:Penicillin ] .
+
+h:allergicTo  a owl:ObjectProperty ; rdfs:domain h:Patient ; rdfs:range h:Medication .
+h:attendingClinician a owl:ObjectProperty ; rdfs:range h:Clinician .
+h:ageYears    a owl:DatatypeProperty ; rdfs:range xsd:integer ; rdfs:comment "patient age in whole years" .
+h:weightKg    a owl:DatatypeProperty ; rdfs:range xsd:integer ; rdfs:comment "patient weight in kilograms" .
+h:maxDailyMg  a owl:DatatypeProperty ; rdfs:range xsd:integer ; rdfs:comment "maximum adult daily dose in mg" .
+
+h:drSmith a h:Clinician . h:drJones a h:Clinician .
+
+h:amoxicillin a h:Penicillin ; h:maxDailyMg 3000 .
+h:morphine    a h:Opioid ; h:maxDailyMg 120 .
+
+h:p1 a h:Patient ; h:ageYears 45 ; h:weightKg 80 ; h:attendingClinician h:drSmith .
+h:p2 a h:Patient ; h:ageYears 8  ; h:weightKg 25 ; h:attendingClinician h:drSmith ; h:allergicTo h:amoxicillin .
+h:p3 a h:Patient ; h:ageYears 70 ; h:weightKg 60 ; h:attendingClinician h:drJones .

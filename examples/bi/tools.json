@@ -1,0 +1,11 @@
+{
+  "principal": {"type": "Agent", "attributes": {"role": "String", "team": "String"},
+                "notes": "role is 'analyst' or 'data_engineer'. team is the id of the agent's team."},
+  "resource_types": {"Table": {"attributes": ["certified", "rowCount", "ownedBy"]}},
+  "tools": {
+    "run_query": {"description": "Run a read-only query over one or more tables.",
+                  "resource_type": "Table", "resource_arg": "tables", "args": {"tables": "entity_list", "sql": "string"}},
+    "drop_table": {"description": "Drop a table.", "resource_type": "Table", "resource_arg": "table",
+                   "args": {"table": "entity"}}
+  }
+}

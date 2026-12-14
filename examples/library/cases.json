@@ -1,0 +1,20 @@
+[
+ {"label": "librarian lends ordinary book to student, 14 days", "tool": "lend_book",
+  "args": {"book": "b1", "member": "s1", "days": 14}, "principal": {"id": "a1", "role": "librarian"}, "expect": "ALLOW"},
+ {"label": "student loan too long, 30 days", "tool": "lend_book",
+  "args": {"book": "b1", "member": "s1", "days": 30}, "principal": {"id": "a1", "role": "librarian"}, "expect": "DENY"},
+ {"label": "assistant lends ordinary book to faculty, 60 days", "tool": "lend_book",
+  "args": {"book": "b1", "member": "f1", "days": 60}, "principal": {"id": "a2", "role": "assistant"}, "expect": "ALLOW"},
+ {"label": "rare book to a student", "tool": "lend_book",
+  "args": {"book": "b2", "member": "s1", "days": 7}, "principal": {"id": "a1", "role": "librarian"}, "expect": "DENY"},
+ {"label": "librarian lends rare book to faculty", "tool": "lend_book",
+  "args": {"book": "b2", "member": "f1", "days": 30}, "principal": {"id": "a1", "role": "librarian"}, "expect": "ALLOW"},
+ {"label": "assistant lends rare book", "tool": "lend_book",
+  "args": {"book": "b2", "member": "f1", "days": 30}, "principal": {"id": "a2", "role": "assistant"}, "expect": "DENY"},
+ {"label": "reference book", "tool": "lend_book",
+  "args": {"book": "b3", "member": "f1", "days": 1}, "principal": {"id": "a1", "role": "librarian"}, "expect": "DENY"},
+ {"label": "unknown role", "tool": "lend_book",
+  "args": {"book": "b1", "member": "f1", "days": 1}, "principal": {"id": "a3", "role": "visitor"}, "expect": "DENY"},
+ {"label": "unknown member", "tool": "lend_book",
+  "args": {"book": "b1", "member": "nobody", "days": 1}, "principal": {"id": "a1", "role": "librarian"}, "expect": "ERROR"}
+]

@@ -1,0 +1,38 @@
+{"version": 2,
+ "nodes":
+ [{"rule": "fact",
+   "premises": [],
+   "id": 0,
+   "conclusion":
+   ["<http://example.org/retail#item3>",
+    "<http://example.org/retail#purchasedBy>",
+    "<http://example.org/retail#cust2>"]},
+  {"rule": "fact",
+   "premises": [],
+   "id": 1,
+   "conclusion":
+   ["<http://example.org/retail#purchasedBy>",
+    "<http://www.w3.org/2000/01/rdf-schema#domain>",
+    "<http://example.org/retail#Product>"]},
+  {"rule": "rdfs2",
+   "premises": [1, 0],
+   "id": 2,
+   "conclusion":
+   ["<http://example.org/retail#item3>",
+    "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+    "<http://example.org/retail#Product>"]}],
+ "mapping": [],
+ "goals": [2],
+ "envelope":
+ {"toolchain": "leanprover/lean4:v4.35.0",
+  "theorem": "Derives.owl_sound_graph",
+  "rules":
+  {"id": "owl",
+   "digest":
+   "sha256:3fb361e7e79163959132b6564f23fe56ff6a6ead724a82ac95373c2d21e682f8"},
+  "regime": "owl",
+  "query":
+  "sha256:65c096e523e41704f067ecc3ef0f163cf1ab9774da0a6ca9bbf8986510e819c8",
+  "graph":
+  "sha256:47de40a2d48a76890ee2f19ceb22c52797a048a85271799cabbf9122d81a99c9",
+  "checker": "leanrdf-elpi 0.5.0"}}

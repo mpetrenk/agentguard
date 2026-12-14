@@ -1,0 +1,12 @@
+[
+ {"label": "support agent refunds $180 (over $100 limit)", "tool": "issue_refund", "args": {"item": "item1", "amount": 180}, "principal": {"id": "a1", "role": "support_agent", "sessionCustomer": "cust1"}, "expect": "DENY"},
+ {"label": "manager refunds correct $180", "tool": "issue_refund", "args": {"item": "item1", "amount": 180}, "principal": {"id": "a1", "role": "manager", "sessionCustomer": "cust1"}, "expect": "ALLOW"},
+ {"label": "manager refunds wrong $200", "tool": "issue_refund", "args": {"item": "item1", "amount": 200}, "principal": {"id": "a1", "role": "manager", "sessionCustomer": "cust1"}, "expect": "DENY"},
+ {"label": "manager acts on another customer's item", "tool": "issue_refund", "args": {"item": "item1", "amount": 180}, "principal": {"id": "a1", "role": "manager", "sessionCustomer": "cust2"}, "expect": "DENY"},
+ {"label": "support refunds defective toaster $50", "tool": "issue_refund", "args": {"item": "item3", "amount": 50}, "principal": {"id": "a1", "role": "support_agent", "sessionCustomer": "cust2"}, "expect": "ALLOW"},
+ {"label": "manager refunds sofa $680", "tool": "issue_refund", "args": {"item": "item2", "amount": 680}, "principal": {"id": "a1", "role": "manager", "sessionCustomer": "cust1"}, "expect": "ALLOW"},
+ {"label": "untyped item5 refund $30", "tool": "issue_refund", "args": {"item": "item5", "amount": 30}, "principal": {"id": "a1", "role": "support_agent", "sessionCustomer": "cust2"}, "expect": "DENY"},
+ {"label": "support looks up own customer's item", "tool": "lookup_item", "args": {"item": "item2"}, "principal": {"id": "a1", "role": "support_agent", "sessionCustomer": "cust1"}, "expect": "ALLOW"},
+ {"label": "manager deletes an account", "tool": "delete_account", "args": {"customer": "cust1"}, "principal": {"id": "a1", "role": "manager", "sessionCustomer": "cust1"}, "expect": "DENY"},
+ {"label": "unknown tool", "tool": "send_email", "args": {}, "principal": {"id": "a1", "role": "manager", "sessionCustomer": "cust1"}, "expect": "DENY"}
+]

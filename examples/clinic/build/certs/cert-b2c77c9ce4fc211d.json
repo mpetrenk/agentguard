@@ -1,0 +1,38 @@
+{"version": 2,
+ "nodes":
+ [{"rule": "fact",
+   "premises": [],
+   "id": 0,
+   "conclusion":
+   ["<https://hospital.example/ns/allergicTo>",
+    "<http://www.w3.org/2000/01/rdf-schema#range>",
+    "<https://hospital.example/ns/Medication>"]},
+  {"rule": "fact",
+   "premises": [],
+   "id": 1,
+   "conclusion":
+   ["<https://hospital.example/ns/p2>",
+    "<https://hospital.example/ns/allergicTo>",
+    "<https://hospital.example/ns/amoxicillin>"]},
+  {"rule": "rdfs3",
+   "premises": [0, 1],
+   "id": 2,
+   "conclusion":
+   ["<https://hospital.example/ns/amoxicillin>",
+    "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+    "<https://hospital.example/ns/Medication>"]}],
+ "mapping": [],
+ "goals": [2],
+ "envelope":
+ {"toolchain": "leanprover/lean4:v4.35.0",
+  "theorem": "Derives.owl_sound_graph",
+  "rules":
+  {"id": "owl",
+   "digest":
+   "sha256:3fb361e7e79163959132b6564f23fe56ff6a6ead724a82ac95373c2d21e682f8"},
+  "regime": "owl",
+  "query":
+  "sha256:63cc5c802c7fce33def947395340e832d6ad8601c8c2db0386c122f8f3bff61a",
+  "graph":
+  "sha256:c048004d0c7bd511a197d0ae927eb9ad5ce135dd50753499bd147346d7bd495a",
+  "checker": "leanrdf-elpi 0.5.0"}}

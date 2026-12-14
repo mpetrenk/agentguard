@@ -1,0 +1,450 @@
+[
+ {
+  "entity": "https://hospital.example/ns/amoxicillin",
+  "cls": "Medication",
+  "status": "ENTAILED",
+  "detail": "Verdict: ENTAILED. The certificate was accepted by the verified checker (compiled).",
+  "cert": "cert-b2c77c9ce4fc211d.json",
+  "cert_sha256": "c2166191e77714935487f14f6cfd0ac76f66ad4c6c253c162ba129c7c1180977"
+ },
+ {
+  "entity": "https://hospital.example/ns/amoxicillin",
+  "cls": "Antibiotic",
+  "status": "ENTAILED",
+  "detail": "Verdict: ENTAILED. The certificate was accepted by the verified checker (compiled).",
+  "cert": "cert-aae382dc459723ad.json",
+  "cert_sha256": "2b32d2a44a6e16fbe6fe59859ae8ac2f2e1509d75a1acd954fc674cbd4d480b4"
+ },
+ {
+  "entity": "https://hospital.example/ns/amoxicillin",
+  "cls": "Clinician",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "https://hospital.example/ns/amoxicillin",
+  "cls": "Opioid",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "https://hospital.example/ns/amoxicillin",
+  "cls": "Patient",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "https://hospital.example/ns/amoxicillin",
+  "cls": "Person",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "https://hospital.example/ns/amoxicillin",
+  "cls": "Penicillin",
+  "status": "ENTAILED",
+  "detail": "Verdict: ENTAILED. The certificate was accepted by the verified checker (compiled).",
+  "cert": "cert-427991d038285251.json",
+  "cert_sha256": "f03ac82a7f0f79d58c180f6b9dd14357a8b2a07401975a7620b890b9834d0be0"
+ },
+ {
+  "entity": "https://hospital.example/ns/amoxicillin",
+  "cls": "PenicillinAllergic",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "https://hospital.example/ns/drJones",
+  "cls": "Medication",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "https://hospital.example/ns/drJones",
+  "cls": "Clinician",
+  "status": "ENTAILED",
+  "detail": "Verdict: ENTAILED. The certificate was accepted by the verified checker (compiled).",
+  "cert": "cert-c1be718813572e69.json",
+  "cert_sha256": "acffe9cbe73a5cb9e421be52af99848de1cbf8254e8f904a875d601486467f0c"
+ },
+ {
+  "entity": "https://hospital.example/ns/drJones",
+  "cls": "Antibiotic",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "https://hospital.example/ns/drJones",
+  "cls": "Opioid",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "https://hospital.example/ns/drJones",
+  "cls": "Patient",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "https://hospital.example/ns/drJones",
+  "cls": "Penicillin",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "https://hospital.example/ns/drJones",
+  "cls": "Person",
+  "status": "ENTAILED",
+  "detail": "Verdict: ENTAILED. The certificate was accepted by the verified checker (compiled).",
+  "cert": "cert-ae464093ab8be7a8.json",
+  "cert_sha256": "44620d393283c4fbeb0f01ead5dd6315907aecfe00db84feefac462156c47503"
+ },
+ {
+  "entity": "https://hospital.example/ns/drJones",
+  "cls": "PenicillinAllergic",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "https://hospital.example/ns/drSmith",
+  "cls": "Opioid",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "https://hospital.example/ns/drSmith",
+  "cls": "Clinician",
+  "status": "ENTAILED",
+  "detail": "Verdict: ENTAILED. The certificate was accepted by the verified checker (compiled).",
+  "cert": "cert-f7812d44a21b9eb1.json",
+  "cert_sha256": "cb9a0fa88c47bcb5fbd2dd075cd75b75223f27f05e62eb18d3f9fb722fac21e9"
+ },
+ {
+  "entity": "https://hospital.example/ns/drSmith",
+  "cls": "Medication",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "https://hospital.example/ns/drSmith",
+  "cls": "Antibiotic",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "https://hospital.example/ns/drSmith",
+  "cls": "PenicillinAllergic",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "https://hospital.example/ns/drSmith",
+  "cls": "Patient",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "https://hospital.example/ns/drSmith",
+  "cls": "Penicillin",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "https://hospital.example/ns/drSmith",
+  "cls": "Person",
+  "status": "ENTAILED",
+  "detail": "Verdict: ENTAILED. The certificate was accepted by the verified checker (compiled).",
+  "cert": "cert-133567d68511ee65.json",
+  "cert_sha256": "cef9ab4c598edbb5a27cfcd2117ae7fcd9b006fb22e8af7b5961f32e41928203"
+ },
+ {
+  "entity": "https://hospital.example/ns/morphine",
+  "cls": "Antibiotic",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "https://hospital.example/ns/morphine",
+  "cls": "Medication",
+  "status": "ENTAILED",
+  "detail": "Verdict: ENTAILED. The certificate was accepted by the verified checker (compiled).",
+  "cert": "cert-a4056a61260ab4f6.json",
+  "cert_sha256": "4e4639e34d7dbc0701d492bd5ce41f2e10f29bcf3f9bd452f7391e6ab9c53500"
+ },
+ {
+  "entity": "https://hospital.example/ns/morphine",
+  "cls": "Clinician",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "https://hospital.example/ns/morphine",
+  "cls": "Opioid",
+  "status": "ENTAILED",
+  "detail": "Verdict: ENTAILED. The certificate was accepted by the verified checker (compiled).",
+  "cert": "cert-240dcff9b02b24ec.json",
+  "cert_sha256": "4de7de94e8f47a337dbb016e94b335dff8f10baec443344a9736bf70abac0a4e"
+ },
+ {
+  "entity": "https://hospital.example/ns/morphine",
+  "cls": "Patient",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "https://hospital.example/ns/morphine",
+  "cls": "Penicillin",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "https://hospital.example/ns/morphine",
+  "cls": "Person",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "https://hospital.example/ns/morphine",
+  "cls": "PenicillinAllergic",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "https://hospital.example/ns/p1",
+  "cls": "Medication",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "https://hospital.example/ns/p1",
+  "cls": "Clinician",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "https://hospital.example/ns/p1",
+  "cls": "Antibiotic",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "https://hospital.example/ns/p1",
+  "cls": "Opioid",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "https://hospital.example/ns/p1",
+  "cls": "Patient",
+  "status": "ENTAILED",
+  "detail": "Verdict: ENTAILED. The certificate was accepted by the verified checker (compiled).",
+  "cert": "cert-0e2ff03a8ddbb6fd.json",
+  "cert_sha256": "ae0fa62393d98e15154b4f73f9def7349ca4ea2fe43ddc1c4be9583462f78b5b"
+ },
+ {
+  "entity": "https://hospital.example/ns/p1",
+  "cls": "Penicillin",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "https://hospital.example/ns/p1",
+  "cls": "PenicillinAllergic",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "https://hospital.example/ns/p1",
+  "cls": "Person",
+  "status": "ENTAILED",
+  "detail": "Verdict: ENTAILED. The certificate was accepted by the verified checker (compiled).",
+  "cert": "cert-07d68fef20fc5fd4.json",
+  "cert_sha256": "4c88edf29848a5944b38f5569723f04da843124f455308a645a164e35864e561"
+ },
+ {
+  "entity": "https://hospital.example/ns/p2",
+  "cls": "Clinician",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "https://hospital.example/ns/p2",
+  "cls": "Antibiotic",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "https://hospital.example/ns/p2",
+  "cls": "Medication",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "https://hospital.example/ns/p2",
+  "cls": "Opioid",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "https://hospital.example/ns/p2",
+  "cls": "Patient",
+  "status": "ENTAILED",
+  "detail": "Verdict: ENTAILED. The certificate was accepted by the verified checker (compiled).",
+  "cert": "cert-9d2eadda8c55045b.json",
+  "cert_sha256": "82c4666ab45dff07f7f6024a42c3720a3547ffb4c9b678795a13f1bcb22ae524"
+ },
+ {
+  "entity": "https://hospital.example/ns/p2",
+  "cls": "Penicillin",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "https://hospital.example/ns/p2",
+  "cls": "Person",
+  "status": "ENTAILED",
+  "detail": "Verdict: ENTAILED. The certificate was accepted by the verified checker (compiled).",
+  "cert": "cert-c2d574291fe22934.json",
+  "cert_sha256": "12f753a2cb0ab8f9c51154f394eedd94ac909743076c864356f540eda159c0f0"
+ },
+ {
+  "entity": "https://hospital.example/ns/p2",
+  "cls": "PenicillinAllergic",
+  "status": "ENTAILED",
+  "detail": "Verdict: ENTAILED. The certificate was accepted by the verified checker (compiled).",
+  "cert": "cert-6409e362fe6cb723.json",
+  "cert_sha256": "acad3f3e1b0d32aabe87238fd529e5d1e9a6bfbaaaa552bd2bf2a69c0a0d6492"
+ },
+ {
+  "entity": "https://hospital.example/ns/p3",
+  "cls": "Medication",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "https://hospital.example/ns/p3",
+  "cls": "Opioid",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "https://hospital.example/ns/p3",
+  "cls": "Antibiotic",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "https://hospital.example/ns/p3",
+  "cls": "Clinician",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "https://hospital.example/ns/p3",
+  "cls": "Penicillin",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "https://hospital.example/ns/p3",
+  "cls": "Person",
+  "status": "ENTAILED",
+  "detail": "Verdict: ENTAILED. The certificate was accepted by the verified checker (compiled).",
+  "cert": "cert-982b801f5fdf8994.json",
+  "cert_sha256": "fec6fc628ee295e605e5317fbcdb37582d371df38da4abaf61138d8e000bf0bc"
+ },
+ {
+  "entity": "https://hospital.example/ns/p3",
+  "cls": "PenicillinAllergic",
+  "status": "NOT_DERIVED",
+  "detail": "Verdict: NOT DERIVED (no instance of the query is derived).",
+  "cert": null,
+  "cert_sha256": null
+ },
+ {
+  "entity": "https://hospital.example/ns/p3",
+  "cls": "Patient",
+  "status": "ENTAILED",
+  "detail": "Verdict: ENTAILED. The certificate was accepted by the verified checker (compiled).",
+  "cert": "cert-f9490580fd70a4e5.json",
+  "cert_sha256": "9ac2fe7c1935b7b2b7faf6834d1f814af55db41ceb611cd7082f78ab434bc769"
+ }
+]

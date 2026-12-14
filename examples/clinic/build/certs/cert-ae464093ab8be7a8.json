@@ -1,0 +1,38 @@
+{"version": 2,
+ "nodes":
+ [{"rule": "fact",
+   "premises": [],
+   "id": 0,
+   "conclusion":
+   ["<https://hospital.example/ns/Clinician>",
+    "<http://www.w3.org/2000/01/rdf-schema#subClassOf>",
+    "<https://hospital.example/ns/Person>"]},
+  {"rule": "fact",
+   "premises": [],
+   "id": 1,
+   "conclusion":
+   ["<https://hospital.example/ns/drJones>",
+    "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+    "<https://hospital.example/ns/Clinician>"]},
+  {"rule": "rdfs9",
+   "premises": [0, 1],
+   "id": 2,
+   "conclusion":
+   ["<https://hospital.example/ns/drJones>",
+    "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+    "<https://hospital.example/ns/Person>"]}],
+ "mapping": [],
+ "goals": [2],
+ "envelope":
+ {"toolchain": "leanprover/lean4:v4.35.0",
+  "theorem": "Derives.owl_sound_graph",
+  "rules":
+  {"id": "owl",
+   "digest":
+   "sha256:3fb361e7e79163959132b6564f23fe56ff6a6ead724a82ac95373c2d21e682f8"},
+  "regime": "owl",
+  "query":
+  "sha256:b7aea0d16fe356284d8aebd4180158c081c3d47d8045cb2bb2527abc1c137b78",
+  "graph":
+  "sha256:c048004d0c7bd511a197d0ae927eb9ad5ce135dd50753499bd147346d7bd495a",
+  "checker": "leanrdf-elpi 0.5.0"}}

@@ -1,0 +1,14 @@
+{
+  "policy0": [
+    "Reference books may never be lent."
+  ],
+  "policy1": [
+    "Librarians and library assistants may lend books to members.",
+    "Reference books may never be lent."
+  ],
+  "policy2": [
+    "Only faculty members may borrow rare books.",
+    "Only librarians may lend rare books.",
+    "Reference books may never be lent."
+  ]
+}

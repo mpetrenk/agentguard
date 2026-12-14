@@ -1,0 +1,24 @@
+{"version": 2,
+ "nodes":
+ [{"rule": "fact",
+   "premises": [],
+   "id": 0,
+   "conclusion":
+   ["<https://hospital.example/ns/morphine>",
+    "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+    "<https://hospital.example/ns/Opioid>"]}],
+ "mapping": [],
+ "goals": [0],
+ "envelope":
+ {"toolchain": "leanprover/lean4:v4.35.0",
+  "theorem": "Derives.owl_sound_graph",
+  "rules":
+  {"id": "owl",
+   "digest":
+   "sha256:3fb361e7e79163959132b6564f23fe56ff6a6ead724a82ac95373c2d21e682f8"},
+  "regime": "owl",
+  "query":
+  "sha256:cc8600898f636cbf3123f54d895c499ad734659bbc6d35efb00c86bb18655ad3",
+  "graph":
+  "sha256:c048004d0c7bd511a197d0ae927eb9ad5ce135dd50753499bd147346d7bd495a",
+  "checker": "leanrdf-elpi 0.5.0"}}

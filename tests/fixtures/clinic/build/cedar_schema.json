@@ -1,0 +1,127 @@
+{
+  "": {
+    "entityTypes": {
+      "Agent": {
+        "shape": {
+          "type": "Record",
+          "attributes": {
+            "role": {
+              "type": "String",
+              "required": true
+            },
+            "clinicianId": {
+              "type": "String",
+              "required": true
+            }
+          }
+        }
+      },
+      "Class": {},
+      "Patient": {
+        "memberOfTypes": [
+          "Class"
+        ],
+        "shape": {
+          "type": "Record",
+          "attributes": {
+            "attendingClinician": {
+              "type": "String",
+              "required": true
+            },
+            "provenClasses": {
+              "type": "Set",
+              "element": {
+                "type": "String"
+              },
+              "required": true
+            },
+            "provenAbsentClasses": {
+              "type": "Set",
+              "element": {
+                "type": "String"
+              },
+              "required": true
+            }
+          }
+        }
+      },
+      "Medication": {
+        "memberOfTypes": [
+          "Class"
+        ],
+        "shape": {
+          "type": "Record",
+          "attributes": {
+            "provenClasses": {
+              "type": "Set",
+              "element": {
+                "type": "String"
+              },
+              "required": true
+            },
+            "provenAbsentClasses": {
+              "type": "Set",
+              "element": {
+                "type": "String"
+              },
+              "required": true
+            }
+          }
+        }
+      }
+    },
+    "actions": {
+      "prescribe": {
+        "appliesTo": {
+          "principalTypes": [
+            "Agent"
+          ],
+          "resourceTypes": [
+            "Patient"
+          ],
+          "context": {
+            "type": "Record",
+            "attributes": {
+              "dailyMg": {
+                "type": "Long",
+                "required": true
+              },
+              "medication": {
+                "type": "String",
+                "required": true
+              },
+              "medicationClasses": {
+                "type": "Set",
+                "element": {
+                  "type": "String"
+                },
+                "required": true
+              },
+              "medicationAbsentClasses": {
+                "type": "Set",
+                "element": {
+                  "type": "String"
+                },
+                "required": true
+              }
+            }
+          }
+        }
+      },
+      "view_record": {
+        "appliesTo": {
+          "principalTypes": [
+            "Agent"
+          ],
+          "resourceTypes": [
+            "Patient"
+          ],
+          "context": {
+            "type": "Record",
+            "attributes": {}
+          }
+        }
+      }
+    }
+  }
+}

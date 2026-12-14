@@ -1,0 +1,160 @@
+{
+  "project": "retail-returns",
+  "ontology": {
+    "classes": 10,
+    "data_properties": 4,
+    "object_properties": 2,
+    "individuals": 9,
+    "triples": 69,
+    "digest": "47de40a2d48a",
+    "unsupported_constructs": [],
+    "ambiguous_entity_names": []
+  },
+  "statements": 13,
+  "coverage": 1.0,
+  "uncovered_statements": [],
+  "facts": {
+    "profile": "owl",
+    "closed_world": true,
+    "sensitive_classes": [],
+    "binary_available": true,
+    "unsupported_constructs": [],
+    "classes_exposed": 10,
+    "queries_per_entity": 10
+  },
+  "reasoning": {
+    "rules_from_policy": 3,
+    "ontology_axioms": 7,
+    "variables": 17,
+    "issues": [],
+    "stability": {
+      "runs": 2,
+      "equivalent": true
+    }
+  },
+  "actions": {
+    "policies": 4,
+    "issues": [],
+    "policy_list": [
+      {
+        "text": "permit(principal, action, resource) when { principal is Agent && action == Action::\"issue_refund\" && resource is Item && principal.role == \"support_agent\" && context.amount <= 100 && resource.purchasedBy == principal.sessionCustomer && resource in Class::\"Product\" };",
+        "source_ids": [
+          "S1",
+          "S3"
+        ],
+        "sources": [
+          "Support agents may issue refunds of up to 100 dollars.",
+          "An agent may act on a product only if it was purchased by the customer of the current session."
+        ]
+      },
+      {
+        "text": "permit(principal, action, resource) when { principal is Agent && action == Action::\"issue_refund\" && resource is Item && principal.role == \"manager\" && resource.purchasedBy == principal.sessionCustomer && resource in Class::\"Product\" };",
+        "source_ids": [
+          "S2",
+          "S3"
+        ],
+        "sources": [
+          "Managers may issue refunds of any amount.",
+          "An agent may act on a product only if it was purchased by the customer of the current session."
+        ]
+      },
+      {
+        "text": "permit(principal, action, resource) when { principal is Agent && action == Action::\"lookup_item\" && resource is Item && resource.purchasedBy == principal.sessionCustomer && resource in Class::\"Product\" };",
+        "source_ids": [
+          "S4"
+        ],
+        "sources": [
+          "Agents may look up any product purchased by the customer of the current session."
+        ]
+      },
+      {
+        "text": "forbid(principal, action, resource) when { principal is Agent && action == Action::\"delete_account\" && resource is Customer };",
+        "source_ids": [
+          "S5"
+        ],
+        "sources": [
+          "No agent may delete a customer account."
+        ]
+      }
+    ]
+  },
+  "smt_rules": [
+    {
+      "id": "R1",
+      "smt": "(= canReturn (or (and is_SmallAppliance (not opened) (not defective) (<= daysSinceDelivery 30)) (and is_Furniture (not defective) (<= daysSinceDelivery 60)) (and is_Perishable defective) (and defective (<= daysSinceDelivery 90))))",
+      "sources": [
+        "A small appliance that is unopened and not defective can be returned within 30 days of delivery.",
+        "Furniture that is not defective can be returned within 60 days of delivery, whether opened or not.",
+        "A perishable product can only be returned if it is defective.",
+        "Any defective product can be returned within 90 days of delivery."
+      ]
+    },
+    {
+      "id": "R2",
+      "smt": "(= restockingFee (ite (and is_SmallAppliance (not defective) (> daysSinceDelivery 14)) (* 0.1 price) (ite (and is_Furniture (not defective)) (* 0.15 price) 0.0)))",
+      "sources": [
+        "A restocking fee of 10% of the price applies to a returned non-defective small appliance when more than 14 days have passed since delivery.",
+        "A restocking fee of 15% of the price applies to returned non-defective furniture.",
+        "No restocking fee applies in any other case."
+      ]
+    },
+    {
+      "id": "R3",
+      "smt": "(= refundAmount (- price restockingFee))",
+      "sources": [
+        "The refund for a returned product equals its price minus the restocking fee."
+      ]
+    },
+    {
+      "id": "O1",
+      "smt": "(=> is_Blender is_SmallAppliance)",
+      "sources": [
+        "ontology: Blender is a subclass of SmallAppliance"
+      ]
+    },
+    {
+      "id": "O2",
+      "smt": "(=> is_Furniture is_Product)",
+      "sources": [
+        "ontology: Furniture is a subclass of Product"
+      ]
+    },
+    {
+      "id": "O3",
+      "smt": "(=> is_Perishable is_Product)",
+      "sources": [
+        "ontology: Perishable is a subclass of Product"
+      ]
+    },
+    {
+      "id": "O4",
+      "smt": "(=> is_SmallAppliance is_Product)",
+      "sources": [
+        "ontology: SmallAppliance is a subclass of Product"
+      ]
+    },
+    {
+      "id": "O5",
+      "smt": "(=> is_Sofa is_Furniture)",
+      "sources": [
+        "ontology: Sofa is a subclass of Furniture"
+      ]
+    },
+    {
+      "id": "O6",
+      "smt": "(=> is_Toaster is_SmallAppliance)",
+      "sources": [
+        "ontology: Toaster is a subclass of SmallAppliance"
+      ]
+    },
+    {
+      "id": "O7",
+      "smt": "(=> is_Yogurt is_Perishable)",
+      "sources": [
+        "ontology: Yogurt is a subclass of Perishable"
+      ]
+    }
+  ],
+  "issues": [],
+  "ontology_sha256": "47de40a2d48a76890ee2f19ceb22c52797a048a85271799cabbf9122d81a99c9"
+}

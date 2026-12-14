@@ -1,0 +1,81 @@
+{
+  "": {
+    "entityTypes": {
+      "Agent": {
+        "shape": {
+          "type": "Record",
+          "attributes": {
+            "role": {
+              "type": "String",
+              "required": true
+            }
+          }
+        }
+      },
+      "Class": {},
+      "Book": {
+        "memberOfTypes": [
+          "Class"
+        ],
+        "shape": {
+          "type": "Record",
+          "attributes": {
+            "provenClasses": {
+              "type": "Set",
+              "element": {
+                "type": "String"
+              },
+              "required": true
+            },
+            "provenAbsentClasses": {
+              "type": "Set",
+              "element": {
+                "type": "String"
+              },
+              "required": true
+            }
+          }
+        }
+      }
+    },
+    "actions": {
+      "lend_book": {
+        "appliesTo": {
+          "principalTypes": [
+            "Agent"
+          ],
+          "resourceTypes": [
+            "Book"
+          ],
+          "context": {
+            "type": "Record",
+            "attributes": {
+              "days": {
+                "type": "Long",
+                "required": true
+              },
+              "member": {
+                "type": "String",
+                "required": true
+              },
+              "memberClasses": {
+                "type": "Set",
+                "element": {
+                  "type": "String"
+                },
+                "required": true
+              },
+              "memberAbsentClasses": {
+                "type": "Set",
+                "element": {
+                  "type": "String"
+                },
+                "required": true
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

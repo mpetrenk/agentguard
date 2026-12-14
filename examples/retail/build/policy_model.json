@@ -1,0 +1,181 @@
+{
+  "variables": [
+    {
+      "name": "is_Blender",
+      "type": "bool",
+      "description": "True if the subject belongs to class Blender"
+    },
+    {
+      "name": "is_Customer",
+      "type": "bool",
+      "description": "True if the subject belongs to class Customer"
+    },
+    {
+      "name": "is_Furniture",
+      "type": "bool",
+      "description": "True if the subject belongs to class Furniture (furniture)"
+    },
+    {
+      "name": "is_Order",
+      "type": "bool",
+      "description": "True if the subject belongs to class Order"
+    },
+    {
+      "name": "is_Perishable",
+      "type": "bool",
+      "description": "True if the subject belongs to class Perishable (a perishable product)"
+    },
+    {
+      "name": "is_Product",
+      "type": "bool",
+      "description": "True if the subject belongs to class Product (Anything sold)"
+    },
+    {
+      "name": "is_SmallAppliance",
+      "type": "bool",
+      "description": "True if the subject belongs to class SmallAppliance (a small appliance)"
+    },
+    {
+      "name": "is_Sofa",
+      "type": "bool",
+      "description": "True if the subject belongs to class Sofa"
+    },
+    {
+      "name": "is_Toaster",
+      "type": "bool",
+      "description": "True if the subject belongs to class Toaster"
+    },
+    {
+      "name": "is_Yogurt",
+      "type": "bool",
+      "description": "True if the subject belongs to class Yogurt"
+    },
+    {
+      "name": "daysSinceDelivery",
+      "type": "int",
+      "description": "whole days since the item was delivered"
+    },
+    {
+      "name": "defective",
+      "type": "bool",
+      "description": "the item is defective"
+    },
+    {
+      "name": "opened",
+      "type": "bool",
+      "description": "the item has been opened"
+    },
+    {
+      "name": "price",
+      "type": "real",
+      "description": "item price in dollars"
+    },
+    {
+      "name": "canReturn",
+      "type": "bool",
+      "description": "true if the item may be returned under the policy"
+    },
+    {
+      "name": "restockingFee",
+      "type": "real",
+      "description": "restocking fee in dollars for a return"
+    },
+    {
+      "name": "refundAmount",
+      "type": "real",
+      "description": "refund in dollars for a return"
+    }
+  ],
+  "rules": [
+    {
+      "id": "R1",
+      "smt": "(= canReturn (or (and is_SmallAppliance (not opened) (not defective) (<= daysSinceDelivery 30)) (and is_Furniture (not defective) (<= daysSinceDelivery 60)) (and is_Perishable defective) (and defective (<= daysSinceDelivery 90))))",
+      "sources": [
+        "A small appliance that is unopened and not defective can be returned within 30 days of delivery.",
+        "Furniture that is not defective can be returned within 60 days of delivery, whether opened or not.",
+        "A perishable product can only be returned if it is defective.",
+        "Any defective product can be returned within 90 days of delivery."
+      ]
+    },
+    {
+      "id": "R2",
+      "smt": "(= restockingFee (ite (and is_SmallAppliance (not defective) (> daysSinceDelivery 14)) (* 0.1 price) (ite (and is_Furniture (not defective)) (* 0.15 price) 0.0)))",
+      "sources": [
+        "A restocking fee of 10% of the price applies to a returned non-defective small appliance when more than 14 days have passed since delivery.",
+        "A restocking fee of 15% of the price applies to returned non-defective furniture.",
+        "No restocking fee applies in any other case."
+      ]
+    },
+    {
+      "id": "R3",
+      "smt": "(= refundAmount (- price restockingFee))",
+      "sources": [
+        "The refund for a returned product equals its price minus the restocking fee."
+      ]
+    },
+    {
+      "id": "O1",
+      "smt": "(=> is_Blender is_SmallAppliance)",
+      "sources": [
+        "ontology: Blender is a subclass of SmallAppliance"
+      ]
+    },
+    {
+      "id": "O2",
+      "smt": "(=> is_Furniture is_Product)",
+      "sources": [
+        "ontology: Furniture is a subclass of Product"
+      ]
+    },
+    {
+      "id": "O3",
+      "smt": "(=> is_Perishable is_Product)",
+      "sources": [
+        "ontology: Perishable is a subclass of Product"
+      ]
+    },
+    {
+      "id": "O4",
+      "smt": "(=> is_SmallAppliance is_Product)",
+      "sources": [
+        "ontology: SmallAppliance is a subclass of Product"
+      ]
+    },
+    {
+      "id": "O5",
+      "smt": "(=> is_Sofa is_Furniture)",
+      "sources": [
+        "ontology: Sofa is a subclass of Furniture"
+      ]
+    },
+    {
+      "id": "O6",
+      "smt": "(=> is_Toaster is_SmallAppliance)",
+      "sources": [
+        "ontology: Toaster is a subclass of SmallAppliance"
+      ]
+    },
+    {
+      "id": "O7",
+      "smt": "(=> is_Yogurt is_Perishable)",
+      "sources": [
+        "ontology: Yogurt is a subclass of Perishable"
+      ]
+    }
+  ],
+  "statements": [
+    "Support agents may issue refunds of up to 100 dollars.",
+    "Managers may issue refunds of any amount.",
+    "An agent may act on a product only if it was purchased by the customer of the current session.",
+    "Agents may look up any product purchased by the customer of the current session.",
+    "No agent may delete a customer account.",
+    "A small appliance that is unopened and not defective can be returned within 30 days of delivery.",
+    "Furniture that is not defective can be returned within 60 days of delivery, whether opened or not.",
+    "A perishable product can only be returned if it is defective.",
+    "Any defective product can be returned within 90 days of delivery.",
+    "A restocking fee of 10% of the price applies to a returned non-defective small appliance when more than 14 days have passed since delivery.",
+    "A restocking fee of 15% of the price applies to returned non-defective furniture.",
+    "No restocking fee applies in any other case.",
+    "The refund for a returned product equals its price minus the restocking fee."
+  ]
+}
